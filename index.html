@@ -153,7 +153,7 @@ function mosque({m,film,at}){const[k,n]=M[m],v=film?'-video':'',cur=(a,c)=>c?a.s
  const[p,x]=$('nb').children;[[p,m+5,'Previous'],[x,m+1,'Next']].forEach(([e,i,w])=>{const q=M[i%6];e.href='#'+q[0]+v;e.setAttribute('aria-label',w+' mosque, '+q[2]);e.title=q[1]});
  $('fr').hidden=film;$('vd').hidden=!film;
  if(film){$('fr').replaceChildren();if($('vd').dataset.k===k&&$('vd').firstChild)return;$('vd').dataset.k=k;
-  $('vd').innerHTML=`<div><h1>${n}, film</h1><p>From the entrance to the mihrab. About 50 seconds, no sound.</p></div><video src="video/${k}.mp4" poster="img/${k}_dark.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="Film of ${n}, no sound"></video><p class="turn">Turn your phone sideways to make the film bigger.</p>`;
+  $('vd').innerHTML=`<div><h1>${n}, film</h1><p>From the entrance to the mihrab. About one minute, no sound.</p></div><video src="video/${k}.mp4" poster="img/${k}_dark.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="Film of ${n}, no sound"></video><p class="turn">Turn your phone sideways to make the film bigger.</p>`;
   const e=$('vd').querySelector('video');e.muted=true;if(!calm)e.play().catch(()=>{});return}
  $('vd').replaceChildren();const u=`models/${k}/index.html`+(at?'#'+at:'');
  if(f&&f.dataset.k===k&&!f.dataset.bad){if(at)f.contentWindow.location.replace(new URL(u,location.href).href);return}   // the model is open already: only move to the place
