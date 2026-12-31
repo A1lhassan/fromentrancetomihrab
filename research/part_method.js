@@ -1,0 +1,13 @@
+// Part 2, Method: the six steps as printed on page 9 of the booklet, pictures from Al-Rashid. Sources: crew/making/sources.md
+RS.add({id:'method',n:2,title:'Method',intro:'Six steps, the same for every mosque. The pictures here are all from Al-Rashid.',mount(el){
+const h=RS.el,M=[
+['Visit and photograph','I go to the mosque and photograph each space along the walk.',['method_1','The front prayer hall']],
+['Keep what I feel','I keep what I feel, in notes written on site or told by voice after the visit.',['method_2','“The vestibule is very weird. It is a small room, only for shoes, and it is very tall for how small it is.”']],
+['Sketch with dimensions','I sketch the mosque and write on the sketch the dimensions I collect. For Hessa and Al-Rashid I sketched the section. For the other four I sketched the walk from above, with the height of each room.',['method_3','My sketch of the section, in metres']],
+['Write the walk','I go home, look at everything again, and write the walk.',['method_4','The front prayer hall in the booklet, page 32']],
+['Build the model','I build a 3D model with AI from the photographs, the sketch and the dimensions.',['method_5','The model of Al-Rashid']],
+['Cut the section and the plan','I cut the section and the plan of every mosque from its model, so that all six are drawn the same way and can be compared.',['method_6a','The section, mihrab on the left'],['method_6b','The plan, mihrab at the top']]];
+el.append(h('style',{},`.me{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 32px}.me>li{border-top:1px solid var(--k);padding-top:14px;display:flex;flex-direction:column}.me h3{font-size:24px;margin-bottom:10px}.me h3 span{color:var(--g1);font-weight:400;margin-inline-end:10px}.me .rs-pic{margin-top:18px}.me .rs-pic img{max-height:320px;width:auto;max-width:100%;border:1px solid var(--g3)}.me .me-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:1000px){.me{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.me{grid-template-columns:1fr;gap:40px}.me .rs-pic img{max-height:260px}}`),
+h('ol',{class:'me'},M.map(([t,p,...g],i)=>h('li',{},h('h3',{},h('span',{},i+1),t),h('p',{},p),g.length>1?h('div',{class:'me-2'},g.map(([s,c])=>RS.pic(s+'.webp',c,c))):RS.pic(g[0][0]+'.webp',g[0][1],g[0][1])))),
+h('p',{class:'rs-note'},'The words of the six steps are from ',h('a',{style:'display:inline-block;padding:12px 0',href:RS.page(9)},'page 9 of the booklet'),'. Each mosque is one case. The six cases are then read side by side.'))}});
