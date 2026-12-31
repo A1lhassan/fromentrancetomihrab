@@ -91,7 +91,7 @@ $('tabs').innerHTML='<a href="#collection">All mosques</a><a href="#booklet" id=
 // a press turns the plate light, then the model or the video opens
 for(const a of $('g').querySelectorAll('a'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const c=a.closest('.k');c.classList.add('on');a.classList.add('on');setTimeout(()=>{location.hash=a.getAttribute('href');setTimeout(()=>{c.classList.remove('on');a.classList.remove('on')},600)},320)});
 // #name opens the model, #name-video opens video/<name>.mp4
-let cur='',y=0,inBook=false,wasFull=false;addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pg a'))inBook=true},true);
+let cur='',y=0,inBook=false,wasFull=false;addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.pg a');if(a){inBook=true;if(a.hash==='#abstract'){full(false);if(document.fullscreenElement)document.exitFullscreen()}}},true);
 function show(){const h=location.hash.slice(1),v=h.endsWith('-video'),k=h.replace(/-video$/,''),m=M.find(q=>q[0]===k),was=!$('view').hidden;if(m&&!was){y=scrollY;$('bk').hidden=!inBook;if(inBook&&$('booklet').classList.contains('full')){wasFull=true;full(false);if(document.fullscreenElement)document.exitFullscreen()}}inBook=false;
  $('view').hidden=!m;$('site').hidden=!!m;document.body.style.overflow=m?'hidden':'';
  if(!m){$('fr').replaceChildren();$('vd').replaceChildren();const p=P.includes(h)?h:h==='mosques'?'collection':'abstract';for(const i of P)$(i).hidden=i!==p;for(const a of $('nav').children)a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');document.title=p==='abstract'?'From Entrance to Mihrab':p==='collection'?'Mosques collection':'Booklet';scrollTo(0,was&&p==='collection'?y:0);cur=p;if(p==='booklet'){book();if(was&&wasFull)full(true);wasFull=false}return}
@@ -102,7 +102,7 @@ function show(){const h=location.hash.slice(1),v=h.endsWith('-video'),k=h.replac
  if(v){$('fr').replaceChildren();$('vd').innerHTML=`<video src="video/${k}.mp4" poster="img/${k}_dark.png" controls playsinline aria-label="Film of ${m[1]}"></video>`;$('vd').firstChild.play().catch(()=>{});return}
  $('vd').replaceChildren();const f=document.createElement('iframe');f.src=`models/${k}/index.html`;f.title=m[1]+', interactive model';$('fr').replaceChildren(f);f.onload=()=>f.focus()}
 // the booklet: 120 pages, pictures load a few pages ahead
-const N=120,PT=[['Start',1],['Hessa',12],['Al-Rashid',26],['Al-Saddah',42],['Al-Waqayan',58],['Al-Manaei',74],['Fatima',90],['Together',110]],QR={24:'hessa',40:'rashid',56:'saddah',72:'waqayan',88:'manaei',108:'fatima'};
+const N=120,PT=[['Start',1],['Hessa',12],['Al-Rashid',26],['Al-Saddah',42],['Al-Waqayan',58],['Al-Manaei',74],['Fatima',90],['Together',110],['Back cover',120]],QR={24:'hessa',40:'rashid',56:'saddah',72:'waqayan',88:'manaei',108:'fatima'};
 let pf=null,ld=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lib(){return ld||(ld=new Promise((ok,no)=>{const s=document.createElement('script');s.src='booklet/page-flip.js';s.onload=ok;s.onerror=()=>{ld=null;no()};document.head.append(s)}))}
@@ -113,7 +113,7 @@ function said(){const i=pf.getCurrentPageIndex(),a=i+1,b=i>0&&i<N-1?i+2:0;load(i
 function go(p){load(p-1);calm?pf.turnToPage(p-1):Math.abs(p-1-pf.getCurrentPageIndex())<3?pf.flip(p-1):pf.flip(p-1)}
 async function book(){if(pf){requestAnimationFrame(()=>{fit();said()});return}
  try{await lib()}catch{$('pn').textContent='The booklet did not load. Refresh the page.';return}if(pf)return;
- fit();$('bf').innerHTML=Array.from({length:N},(_,i)=>{const p=i+1,n=String(p).padStart(3,'0'),q=QR[p];return`<div class="pg" data-p="${p}"${p===1||p===N?' data-density="hard"':''}><img data-src="booklet/${n}.webp" alt="Page ${p}">${q?`<a href="#${q}" aria-label="Open the model" style="left:16.9%;top:64%;width:28.4%;height:24.5%"></a><a href="#${q}-video" aria-label="Play the video" style="left:53.2%;top:64%;width:28.4%;height:24.5%"></a>`:''}</div>`}).join('');
+ fit();$('bf').innerHTML=Array.from({length:N},(_,i)=>{const p=i+1,n=String(p).padStart(3,'0'),q=QR[p];return`<div class="pg" data-p="${p}"${p===1||p===N?' data-density="hard"':''}><img data-src="booklet/${n}.webp" alt="Page ${p}">${q?`<a href="#${q}" aria-label="Open the model" style="left:16.9%;top:64%;width:28.4%;height:24.5%"></a><a href="#${q}-video" aria-label="Play the video" style="left:53.2%;top:64%;width:28.4%;height:24.5%"></a>`:''}${p===N?'<a href="#abstract" aria-label="Enter the website" style="left:6%;top:26%;width:26%;height:17%"></a>':''}</div>`}).join('');
  load(0);pf=new St.PageFlip($('bf'),{width:592,height:840,size:'stretch',minWidth:50,maxWidth:1600,minHeight:60,maxHeight:2300,showCover:true,usePortrait:false,autoSize:true,drawShadow:true,maxShadowOpacity:.35,flippingTime:calm?1:900,mobileScrollSupport:true,swipeDistance:24});
  pf.on('init',()=>0);pf.loadFromHTML($('bf').querySelectorAll('.pg'));pf.on('flip',said);pf.on('changeOrientation',()=>setTimeout(said));fit();said()}
 $('jump').innerHTML=PT.map(([n,p])=>`<a href="#booklet" data-to="${p}">${n}</a>`).join('');
