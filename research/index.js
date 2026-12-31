@@ -1,7 +1,7 @@
 // The Research tab. The site shell calls RS.open(element, anchor). Each part file calls RS.add({id,n,title,intro,mount(el)}).
 (()=>{
 const HERE=(document.currentScript&&document.currentScript.src||location.href).replace(/[^/]*$/,'');      // .../research/
-const FILES=['part_method','part_data','part_diagrams','part_drawings','part_tests','part_sources'];
+const FILES=['part_progress','part_method','part_making','part_data','part_diagrams','part_drawings','part_tests','part_sources'];
 const NS='http://www.w3.org/2000/svg',SVGT=new Set('svg g path rect line circle ellipse polygon polyline text tspan defs pattern clipPath use title desc image mask'.split(' '));
 const parts=[];let ready=null,host=null,wanted=null;
 
