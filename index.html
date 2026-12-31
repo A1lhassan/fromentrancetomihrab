@@ -22,8 +22,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.go .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.ab .t{columns:1}.bar{height:18px}}
 </style>
 <div class="w"><h1>From Entrance to Mihrab</h1><div class="bar"></div>
-<div class="ab"><div><h2>Research question</h2><p class="q">How does the architecture along the journey from the entrance to the mihrab shape how it is experienced in different mosque types in Kuwait?</p></div>
-<div><h2>Abstract</h2><div class="t"><p>Every mosque leads the worshipper on a short journey from the entrance to the mihrab. Along the way the ceiling rises and falls, the path turns, and the light changes, and these changes shape how a person feels before they pray.</p><p>This research studies that journey in six mosques in Kuwait. Using a first-person phenomenological approach, I walk through each mosque from the entrance to the mihrab, take photographs of each space, write what I feel on site, and draw a felt section with the dimensions I collect. Back home I analyse more and build 3D simulations from those dimensions, so the work is also a documentation of the mosques.</p><p>Putting the six mosques side by side lets me compare how the architecture of each journey relates to the experience it creates. The findings are shared as a booklet and as the models on this website. The aim is to show that the path to the mihrab is not just circulation, but a designed experience that architects can understand, draw, and shape.</p></div></div></div></div>
+<div class="ab"><div><h2>Research question</h2><p class="q">How do the height and the proportion of each space, from the entrance to the mihrab, shape what I feel in a mosque in Kuwait?</p></div>
+<div><h2>Abstract</h2><div class="t"><p>Every mosque takes me on a walk, from the entrance to the mihrab. This research asks how the height and the proportion of each space along that walk shape what I feel.</p><p>I visited six mosques in Kuwait. In each one I photographed every space, kept what I felt in notes or told it by voice after the visit, and sketched the mosque with its dimensions. Two writers helped me understand the experience: Martin Heidegger and Juhani Pallasmaa.</p><p>In these six visits, a high ceiling alone was not enough to move me. What mattered more was what came with the height, and what came before it.</p><p>I also used AI to build a 3D model of each mosque from my photographs, sketches and dimensions. The models let other people take the same walk, and they stay as a record of the six mosques. They are not exact. They show what one student can document with this technology, and how others could use it too.</p></div></div></div></div>
 <div class="line" tabindex="0" role="region" aria-label="Sections of the six mosques at the same scale"><div class="row" id="row"></div></div>
 <div class="go"><div class="w"><a class="door lit" href="#collection"><div class="f" id="cy"></div><div class="b"><h3>Mosques collection</h3><span>Six models and videos</span></div></a>
 <a class="door" href="#booklet"><div class="f"><div class="sp"><img src="booklet/001.webp" alt=""></div></div><div class="b"><h3>Booklet</h3><span>Beta, still in progress</span></div></a></div></div>
@@ -48,15 +48,16 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 <style>
 #booklet{background:#0b0b0b;color:#fff;margin-top:14px;padding:14px 0 22px;overflow:hidden}
 .bt,.bc{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}.bt h1{font-size:28px;margin-inline-end:auto}.bt h1 span{font-size:12px;font-weight:500;letter-spacing:0;border:1px solid #fff;padding:3px 7px;margin-inline-start:12px;vertical-align:middle;display:inline-block;line-height:1}.bt p{font-size:14px;color:#cfcfcf}
-#stage{display:grid;place-items:center;margin-block:14px;min-height:300px}#bw{position:relative}#bw img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}.pg{background:#fff;overflow:hidden}.pg a{position:absolute;display:block}.pg[data-p="1"]::after{content:"";position:absolute;inset:0;border:1px solid #4a4a4a;pointer-events:none}.pg a:focus-visible{outline-color:#888}
+#stage{display:grid;place-items:center;margin-block:14px;min-height:300px}#bw{position:relative}#bw img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}.pg{background:#fff;overflow:hidden}.pg a{position:absolute;display:block}.pg:is([data-p="1"],[data-p="120"])::after{content:"";position:absolute;inset:0;border:1px solid #4a4a4a;pointer-events:none}.pg a:focus-visible{outline-color:#888}
 #bw.c0{transform:translateX(-25%)}#bw.c1{transform:translateX(25%)}#bw{transition:transform .8s ease-in-out}
 .bc{justify-content:center}.bc button{font:inherit;color:#fff;background:none;border:1px solid #fff;min-width:56px;min-height:44px;padding:0 16px;cursor:pointer}.bc button:hover:enabled,.bc button:active:enabled{background:#fff;color:#0b0b0b}.bc button:disabled{opacity:.35;cursor:default}.bc button:focus-visible,#jump a:focus-visible{outline-color:#fff}#pn{min-width:116px;text-align:center;font-variant-numeric:tabular-nums}
 #jump{display:flex;gap:0 20px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:15px}#jump a{color:#cfcfcf;text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}#jump a:hover{color:#fff}#jump a[aria-current]{color:#fff;border-color:#fff}
 #tip{display:none;padding-inline:16px;font-size:14px;color:#cfcfcf;margin:0 0 12px}@media(max-width:700px) and (orientation:portrait){#tip{display:block}#jump{gap:0 16px}#stage{min-height:0}}
+#booklet.full{position:fixed;inset:0;z-index:50;margin:0;padding:0;background:#0b0b0b;display:flex;flex-direction:column;overflow:hidden}#booklet.full :is(.bt,#jump){display:none}#booklet.full #tip{margin:0;padding:12px 16px 0;text-align:center}#booklet.full #stage{flex:1;min-height:0;margin:0}#booklet.full .w{max-width:none;padding:6px 12px 8px;transition:opacity .3s}#booklet.full.idle .w{opacity:0}#booklet.full .bc{flex-wrap:nowrap;white-space:nowrap;gap:8px}#booklet.full .bc button{padding:0 12px}#booklet.full button{min-height:40px}@media(max-height:480px){#booklet.full .w{position:absolute;inset:auto 0 0;background:#0b0b0bd0;padding:4px 10px}#booklet.full.idle .w{pointer-events:none}}
 </style>
 <div class="w bt"><h1>Booklet<span>Beta</span></h1><p>Still in progress. The booklet is not finished yet.</p></div>
 <p id="tip">Turn your phone sideways to make the booklet bigger and easier to read.</p><div id="stage"><div id="bw"><div id="bf"></div></div></div>
-<div class="w"><div class="bc"><button id="pv" aria-label="Previous page">Back</button><span id="pn" aria-live="polite"></span><button id="nx" aria-label="Next page">Next</button></div>
+<div class="w"><div class="bc"><button id="pv" aria-label="Previous page">Back</button><span id="pn" aria-live="polite"></span><button id="nx" aria-label="Next page">Next</button><button id="fs" aria-pressed="false">Full screen</button></div>
 <nav id="jump" aria-label="Parts of the booklet"></nav></div>
 </main>
 <style>footer{background:#0b0b0b;color:#cfcfcf;font-size:14px;border-top:1px solid #444}footer .w{padding-block:22px 34px;display:flex;justify-content:space-between;gap:6px 28px;flex-wrap:wrap}</style>
@@ -66,7 +67,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 #view{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f3f3f3}
 #fr,#vd{grid-row:2;grid-column:1}#vd{background:#000;color:#fff;position:relative;display:grid;place-items:center;overflow:hidden}#vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #tabs{background:#0b0b0b;color:#fff;display:flex;align-items:center;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
-#tabs a{flex:none;color:#cfcfcf;text-decoration:none;font-size:15px;min-height:48px;display:flex;align-items:center;padding:0 12px}#tabs a:hover{color:#fff}#tabs a:first-child{color:#fff;font-weight:700;border-inline-end:1px solid #444;margin-inline-end:6px;padding-inline:4px 16px;position:sticky;left:-10px;background:#0b0b0b;z-index:1}#tabs a[aria-current]{background:#fff;color:#0b0b0b;font-weight:700}#tabs a:focus-visible{outline-color:#fff;outline-offset:-4px}#fr{min-height:0}#view iframe{border:0;width:100%;height:100%;display:block}
+#tabs a{flex:none;color:#cfcfcf;text-decoration:none;font-size:15px;min-height:48px;display:flex;align-items:center;padding:0 12px}#tabs a:hover{color:#fff}#tabs a:first-child{color:#fff;font-weight:700;border-inline-end:1px solid #444;margin-inline-end:6px;padding-inline:4px 16px;position:sticky;left:-10px;background:#0b0b0b;z-index:1}#tabs a[aria-current]{background:#fff;color:#0b0b0b;font-weight:700}#tabs #bk{border:1px solid #fff;color:#fff;font-weight:700;min-height:34px;margin-inline-end:8px;position:sticky;left:0;z-index:2;background:#0b0b0b;order:-1;flex:none;white-space:nowrap;box-shadow:-24px 0 0 #0b0b0b}#tabs #bk[hidden]{display:none}#tabs #bk:hover{background:#fff;color:#0b0b0b}#tabs a:focus-visible{outline-color:#fff;outline-offset:-4px}#fr{min-height:0}#view iframe{border:0;width:100%;height:100%;display:block}
 </style>
 <div id="view" hidden><nav id="tabs" aria-label="Mosques"></nav><div id="fr"></div><div id="vd" hidden></div></div>
 <script>
@@ -74,11 +75,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 // each mosque: folder, name, section width in metres, spaces along the walk with ceiling heights
 const M=[
 ['manaei','Al-Manaei Mosque',37.5,[['Courtyard','open'],['Liwan','5 m'],['Prayer hall','5 m'],['Mihrab']]],
-['fatima','Fatima Mosque',67,[['Shoe area','2.5 m'],['Blue room','9.5 m'],['Passage','3.2 m'],['Main hall','17 m'],['Mihrab']]],
-['saddah','Al-Saddah Mosque',61,[['Entrance','5.7 m'],['Front hall','5.1 m'],['Main hall','7.3 m'],['Dome','about 14 m'],['Mihrab']]],
-['waqayan','Al-Waqayan Mosque',56.5,[['Entrance hall','13.6 m'],['Corridor','3.4 m'],['Main hall','6.9 m'],['Skylights','14 m'],['Mihrab']]],
-['hessa','Hessa Zaid Al-Subaiei Mosque',52,[['Vestibule','3.7 m'],['Front hall','3.3 m'],['Main hall','5.5 to 7.3 m'],['Dome','14.5 m'],['Mihrab']]],
-['rashid','Abdulaziz Al-Rashid Mosque',67,[['Vestibule','9.7 m'],['Front hall','6, then 3.6 m'],['Main hall','8.2 m'],['Dome','16.2 m'],['Mihrab']]]];
+['fatima','Al-Shaikha Fatima Mosque',67,[['Shoe place','2.5 m'],['Blue dome','9.5 m'],['Book corridor','3.2 m'],['Main prayer hall','17 m'],['Mihrab']]],
+['saddah','Al-Saddah Mosque',61,[['Shoe place','5.7 m'],['Front prayer hall','5.1 m'],['Main prayer hall','7.3 m'],['Dome','about 14 m'],['Mihrab']]],
+['waqayan','Al-Waqayan Mosque',56.5,[['Front prayer hall','13.6 m'],['Low part','3.4 m'],['Main prayer hall','6.9 m'],['Skylights','14 m'],['Mihrab']]],
+['hessa','Hessa Zaid Al-Subaiei Mosque',52,[['Shoe place','3.7 m'],['Front prayer hall','3.3 m'],['Main prayer hall','5.5 to 7.3 m'],['Dome','17.7 m'],['Mihrab']]],
+['rashid','Abdulaziz Al-Rashid Mosque',67,[['Shoe place','9.7 m'],['Front prayer hall','6, then 3.6 m'],['Main prayer hall','8.2 m'],['Dome','16.2 m'],['Mihrab']]]];
 const $=i=>document.getElementById(i),P=['abstract','collection','booklet'];
 $('row').innerHTML=M.map(([k,n,w])=>`<a href="#${k}" style="flex:${w} 1 0"><img src="img/${k}_section.png" width="${w*20}" height="960" alt="${n}, section"></a>`).join('');
 const al=n=>n.replace(/(Al-\w+)/g,'<span>$1</span>');
@@ -86,40 +87,47 @@ $('g').innerHTML=M.map(([k,n,,s],q)=>`<article class="k"><a class="o" href="#${k
 // the collection door shows the six mosques one after another; it holds still while pointed at
 $('cy').innerHTML=M.map(([k],i)=>`<span${i?'':' class="now"'}><img src="img/${k}_dark.png" alt=""><img class="l" src="img/${k}_light.png" alt=""></span>`).join('');
 let ci=0;setInterval(()=>{const d=$('cy').closest('a');if(document.hidden||$('site').hidden||$('abstract').hidden||d.matches(':hover,:focus-visible'))return;const c=$('cy').children;c[ci].classList.remove('now');ci=(ci+1)%c.length;c[ci].classList.add('now')},3800);
-$('tabs').innerHTML='<a href="#collection">All mosques</a>'+M.map(([k,n])=>`<a href="#${k}">${n.replace(' Mosque','').replace('Zaid Al-Subaiei','').replace('Abdulaziz ','')}</a>`).join('');
+$('tabs').innerHTML='<a href="#collection">All mosques</a><a href="#booklet" id="bk" hidden>Back to the booklet</a>'+M.map(([k,n])=>`<a href="#${k}">${n.replace(' Mosque','').replace('Zaid Al-Subaiei','').replace('Abdulaziz ','').replace('Al-Shaikha ','')}</a>`).join('');
 // a press turns the plate light, then the model or the video opens
 for(const a of $('g').querySelectorAll('a'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const c=a.closest('.k');c.classList.add('on');a.classList.add('on');setTimeout(()=>{location.hash=a.getAttribute('href');setTimeout(()=>{c.classList.remove('on');a.classList.remove('on')},600)},320)});
 // #name opens the model, #name-video opens video/<name>.mp4
-let cur='',y=0;
-function show(){const h=location.hash.slice(1),v=h.endsWith('-video'),k=h.replace(/-video$/,''),m=M.find(q=>q[0]===k),was=!$('view').hidden;if(m&&!was)y=scrollY;
+let cur='',y=0,inBook=false,wasFull=false;addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pg a'))inBook=true},true);
+function show(){const h=location.hash.slice(1),v=h.endsWith('-video'),k=h.replace(/-video$/,''),m=M.find(q=>q[0]===k),was=!$('view').hidden;if(m&&!was){y=scrollY;$('bk').hidden=!inBook;if(inBook&&$('booklet').classList.contains('full')){wasFull=true;full(false);if(document.fullscreenElement)document.exitFullscreen()}}inBook=false;
  $('view').hidden=!m;$('site').hidden=!!m;document.body.style.overflow=m?'hidden':'';
- if(!m){$('fr').replaceChildren();$('vd').replaceChildren();const p=P.includes(h)?h:h==='mosques'?'collection':'abstract';for(const i of P)$(i).hidden=i!==p;for(const a of $('nav').children)a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');document.title=p==='abstract'?'From Entrance to Mihrab':p==='collection'?'Mosques collection':'Booklet';scrollTo(0,was&&p==='collection'?y:0);cur=p;if(p==='booklet')book();return}
+ if(!m){$('fr').replaceChildren();$('vd').replaceChildren();const p=P.includes(h)?h:h==='mosques'?'collection':'abstract';for(const i of P)$(i).hidden=i!==p;for(const a of $('nav').children)a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');document.title=p==='abstract'?'From Entrance to Mihrab':p==='collection'?'Mosques collection':'Booklet';scrollTo(0,was&&p==='collection'?y:0);cur=p;if(p==='booklet'){book();if(was&&wasFull)full(true);wasFull=false}return}
  if(cur===h)return;cur=h;document.title=m[1]+(v?', video':'');
- [...$('tabs').children].slice(1).forEach((a,i)=>{a.href='#'+M[i][0]+(v?'-video':'');M[i]===m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ [...$('tabs').children].slice(2).forEach((a,i)=>{a.href='#'+M[i][0]+(v?'-video':'');M[i]===m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  $('tabs').querySelector('[aria-current]').scrollIntoView({inline:'center',block:'nearest'});
  $('fr').hidden=v;$('vd').hidden=!v;
  if(v){$('fr').replaceChildren();$('vd').innerHTML=`<video src="video/${k}.mp4" poster="img/${k}_dark.png" controls playsinline aria-label="Film of ${m[1]}"></video>`;$('vd').firstChild.play().catch(()=>{});return}
  $('vd').replaceChildren();const f=document.createElement('iframe');f.src=`models/${k}/index.html`;f.title=m[1]+', interactive model';$('fr').replaceChildren(f);f.onload=()=>f.focus()}
-// the booklet: 114 pages, pictures load a few pages ahead
-const N=114,PT=[['Start',1],['Hessa',6],['Al-Rashid',20],['Al-Saddah',36],['Al-Waqayan',52],['Al-Manaei',66],['Fatima',82],['Together',102]],QR={19:'hessa',35:'rashid',51:'saddah',65:'waqayan',81:'manaei',101:'fatima'};
+// the booklet: 120 pages, pictures load a few pages ahead
+const N=120,PT=[['Start',1],['Hessa',12],['Al-Rashid',26],['Al-Saddah',42],['Al-Waqayan',58],['Al-Manaei',74],['Fatima',90],['Together',110]],QR={24:'hessa',40:'rashid',56:'saddah',72:'waqayan',88:'manaei',108:'fatima'};
 let pf=null,ld=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lib(){return ld||(ld=new Promise((ok,no)=>{const s=document.createElement('script');s.src='booklet/page-flip.js';s.onload=ok;s.onerror=()=>{ld=null;no()};document.head.append(s)}))}
-function fit(){const sm=innerWidth<=700||innerHeight<520,W=$('stage').clientWidth-(sm?16:48),H=Math.max(200,innerHeight-(innerHeight<520?16:290)),a=296/210,w=Math.floor(Math.min(W,H*a));$('bw').style.width=w+'px';$('bw').style.height=Math.floor(w/a)+'px';if(pf)pf.update()}
+function fit(){const fu=$('booklet').classList.contains('full');if(fu){const lo=innerHeight<=480,W=innerWidth-(innerWidth<700?8:40),H=innerHeight-(lo?8:76),a=296/210,w=Math.floor(Math.min(W,H*a));$('bw').style.width=w+'px';$('bw').style.height=Math.floor(w/a)+'px';if(pf)pf.update();return}const sm=innerWidth<=700||innerHeight<520,W=$('stage').clientWidth-(sm?16:48),H=Math.max(200,innerHeight-(innerHeight<520?16:290)),a=296/210,w=Math.floor(Math.min(W,H*a));$('bw').style.width=w+'px';$('bw').style.height=Math.floor(w/a)+'px';if(pf)pf.update()}
 function load(i){for(let q=Math.max(0,i-5);q<Math.min(N,i+9);q++){const m=$('bw').querySelector(`[data-p="${q+1}"] img`);if(m&&!m.src)m.src=m.dataset.src}}
 function said(){const i=pf.getCurrentPageIndex(),a=i+1,b=i>0&&i<N-1?i+2:0;load(i);$('pn').textContent=(b?a+' to '+b:a)+' of '+N;$('pv').disabled=i===0;$('nx').disabled=(b||a)>=N;$('bw').className=i===0?'c0':i===N-1?'c1':'';
  let c=0;PT.forEach((q,k)=>{if((b||a)>=q[1])c=k});[...$('jump').children].forEach((q,k)=>k===c?q.setAttribute('aria-current','true'):q.removeAttribute('aria-current'))}
 function go(p){load(p-1);calm?pf.turnToPage(p-1):Math.abs(p-1-pf.getCurrentPageIndex())<3?pf.flip(p-1):pf.flip(p-1)}
 async function book(){if(pf){requestAnimationFrame(()=>{fit();said()});return}
  try{await lib()}catch{$('pn').textContent='The booklet did not load. Refresh the page.';return}if(pf)return;
- fit();$('bf').innerHTML=Array.from({length:N},(_,i)=>{const p=i+1,n=String(p).padStart(3,'0'),q=QR[p];return`<div class="pg" data-p="${p}"${p===1||p===N?' data-density="hard"':''}><img data-src="booklet/${n}.webp" alt="Page ${p}">${q?`<a href="#${q}" aria-label="Open the model" style="left:42%;top:70%;width:19%;height:18%"></a><a href="#${q}-video" aria-label="Play the video" style="left:64%;top:70%;width:19%;height:18%"></a>`:''}</div>`}).join('');
+ fit();$('bf').innerHTML=Array.from({length:N},(_,i)=>{const p=i+1,n=String(p).padStart(3,'0'),q=QR[p];return`<div class="pg" data-p="${p}"${p===1||p===N?' data-density="hard"':''}><img data-src="booklet/${n}.webp" alt="Page ${p}">${q?`<a href="#${q}" aria-label="Open the model" style="left:16.9%;top:64%;width:28.4%;height:24.5%"></a><a href="#${q}-video" aria-label="Play the video" style="left:53.2%;top:64%;width:28.4%;height:24.5%"></a>`:''}</div>`}).join('');
  load(0);pf=new St.PageFlip($('bf'),{width:592,height:840,size:'stretch',minWidth:50,maxWidth:1600,minHeight:60,maxHeight:2300,showCover:true,usePortrait:false,autoSize:true,drawShadow:true,maxShadowOpacity:.35,flippingTime:calm?1:900,mobileScrollSupport:true,swipeDistance:24});
- pf.loadFromHTML($('bf').querySelectorAll('.pg'));pf.on('flip',said);pf.on('changeOrientation',()=>setTimeout(said));fit();said()}
+ pf.on('init',()=>0);pf.loadFromHTML($('bf').querySelectorAll('.pg'));pf.on('flip',said);pf.on('changeOrientation',()=>setTimeout(said));fit();said()}
 $('jump').innerHTML=PT.map(([n,p])=>`<a href="#booklet" data-to="${p}">${n}</a>`).join('');
 $('jump').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();pf&&go(+a.dataset.to)}};
 const turn=d=>{if(!pf)return;load(pf.getCurrentPageIndex()+d*2);if(calm)d>0?pf.turnToNextPage():pf.turnToPrevPage();else d>0?pf.flipNext():pf.flipPrev()};
+// full screen: the real one where the browser has it, otherwise the booklet fills the window (iPhone)
+let idle=0;const wake=()=>{const b=$('booklet');b.classList.remove('idle');clearTimeout(idle);if(b.classList.contains('full'))idle=setTimeout(()=>b.classList.add('idle'),2600)};
+function full(v){const b=$('booklet');if(b.classList.contains('full')===v)return;b.classList.toggle('full',v);document.body.style.overflow=v?'hidden':'';$('fs').textContent=v?'Close':'Full screen';$('fs').setAttribute('aria-pressed',v);wake();requestAnimationFrame(()=>{fit();setTimeout(()=>{fit();pf&&said()},120)})}
+$('fs').onclick=()=>{const b=$('booklet'),v=!b.classList.contains('full');full(v);if(v&&b.requestFullscreen)b.requestFullscreen().then(()=>matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{});if(!v&&document.fullscreenElement)document.exitFullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!stay)full(false);else fit()});
+for(const e of['pointermove','pointerdown','keydown','focusin'])$('booklet').addEventListener(e,wake);
+let stay=false;
 $('pv').onclick=()=>turn(-1);$('nx').onclick=()=>turn(1);
-addEventListener('keydown',e=>{if($('booklet').hidden||$('site').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+addEventListener('keydown',e=>{if($('booklet').hidden||$('site').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape')full(false);if(e.key==='f'||e.key==='F')$('fs').click();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 let wide=innerWidth>innerHeight;addEventListener('resize',()=>{if(!pf||$('booklet').hidden||$('site').hidden)return;fit();const n=innerWidth>innerHeight;if(n!==wide){wide=n;setTimeout(()=>n&&innerHeight<520?$('bw').scrollIntoView({block:'center'}):scrollTo(0,0),80)}});
 addEventListener('hashchange',show);show();
 if(location.hash==='#booklet'){const top=()=>scrollTo(0,0);top();addEventListener('load',()=>setTimeout(top,60))}
