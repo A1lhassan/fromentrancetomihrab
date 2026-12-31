@@ -40,9 +40,9 @@ const RS=window.RS={
  fit(draw,cls){const b=el('div',{class:cls||''});let w=0;b.redraw=()=>{if(w)b.replaceChildren(draw(w))};
   new ResizeObserver(()=>{const n=Math.floor(b.clientWidth);if(n&&n!==w){w=n;b.redraw()}}).observe(b);return b},
 
- open(element,anchor){
-  const a=String(anchor||'').replace(/^#?(research-)?/,'').replace(/^research$/,'');wanted=a;
-  return load().then(()=>{if(host!==element||!element.querySelector('.rs-part'))build(element);if(wanted)jump(wanted)})}
+ open(element,anchor,tab='research'){
+  const a=String(anchor||'').replace(/^#?((research|process)-)?/,'').replace(/^(research|process)$/,'');wanted=a;
+  return load().then(()=>{if(host!==element||!element.querySelector('.rs-part'))build(element,tab);if(wanted)jump(wanted)})}
 };
 
 const script=n=>new Promise(ok=>{const s=document.createElement('script');s.src=HERE+n;s.onload=()=>ok(true);s.onerror=()=>{s.remove();ok(false)};document.head.append(s)});
@@ -50,7 +50,7 @@ function load(){return ready||(ready=(async()=>{if(!window.RD&&!await script('da
 
 function mount(sec){if(sec.dataset.on)return;sec.dataset.on='1';const p=parts.find(q=>'research-'+q.id===sec.id),b=sec.querySelector('.rs-body');
  try{const r=p.mount(b);if(r&&r.catch)r.catch(e=>drop(sec,p,e))}catch(e){drop(sec,p,e)}}
-function drop(sec,p,e){console.error('Research part "'+p.id+'" did not open:',e);sec.hidden=true;const l=host.querySelector(`.rs-toc a[href="#research-${p.id}"]`);if(l)l.hidden=true}
+function drop(sec,p,e){console.error('Research part "'+p.id+'" did not open:',e);sec.hidden=true;const l=host.querySelector(`.rs-toc a[href$="-${p.id}"]`);if(l)l.hidden=true}
 
 function jump(id){const t=host&&document.getElementById('research-'+id);if(!t){scrollTo(0,0);return}
  for(const s of host.querySelectorAll('.rs-part')){mount(s);if(s===t)break}                          // what stands above is opened first, so the target does not move
@@ -58,9 +58,9 @@ function jump(id){const t=host&&document.getElementById('research-'+id);if(!t){s
  for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,stop,{once:true,passive:true});
  for(const ms of[80,300,900])setTimeout(()=>{if(!free&&t.offsetParent)go()},ms)}
 
-function build(e){host=e;e.classList.add('rs');
- e.replaceChildren(el('div',{class:'rs-w'},el('h1',{},'Research'),el('div',{class:'rs-bar'}),
-  el('nav',{class:'rs-toc','aria-label':'Parts of the research'},...parts.map((p,i)=>el('a',{href:'#research-'+p.id,onclick:v=>{if(v.metaKey||v.ctrlKey||v.shiftKey)return;v.preventDefault();history.replaceState(history.state,'','#research-'+p.id);jump(p.id)}},el('span',{},String(i+1)),p.title))),
+function build(e,tab){host=e;e.classList.add('rs');const TAB=tab||'research',parts=RS.parts.filter(p=>(p.tab||'research')===TAB);
+ e.replaceChildren(el('div',{class:'rs-w'},el('h1',{},TAB==='process'?'Process':'Research'),el('div',{class:'rs-bar'}),
+  el('nav',{class:'rs-toc','aria-label':'Parts of this page'},...parts.map((p,i)=>el('a',{href:'#'+TAB+'-'+p.id,onclick:v=>{if(v.metaKey||v.ctrlKey||v.shiftKey)return;v.preventDefault();history.replaceState(history.state,'','#'+TAB+'-'+p.id);jump(p.id)}},el('span',{},String(i+1)),p.title))),
   ...parts.map(p=>el('section',{class:'rs-part',id:'research-'+p.id,'aria-labelledby':'rs-h-'+p.id},el('h2',{id:'rs-h-'+p.id},p.title),p.intro?el('p',{class:'rs-intro'},p.intro):null,el('div',{class:'rs-body'})))));
  const io=new IntersectionObserver(l=>{for(const q of l)if(q.isIntersecting){io.unobserve(q.target);mount(q.target)}},{rootMargin:'900px 0px'});
  for(const s of e.querySelectorAll('.rs-part'))io.observe(s)}

@@ -12,7 +12,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 .bar{height:24px;background:#0b0b0b;margin-top:20px}.btn{font:inherit;font-weight:500;text-decoration:none;color:#0b0b0b;background:#fff;border:1px solid #0b0b0b;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;cursor:pointer}.btn:active{background:#0b0b0b;color:#fff}@media(hover:hover){.btn:hover{background:#0b0b0b;color:#fff}}
 @media(max-width:700px){.bar{height:18px}#nav{gap:0 20px}#nav i{display:none}}#nav i{font-style:normal;white-space:pre}</style></head><body>
 <div id="site"><a id="skip" href="#">Skip to the content</a>
-<nav id="nav" class="w" aria-label="Main"><a href="#abstract">Abstract</a><a href="#collection">Mosques<i> collection</i></a><a href="#booklet">Booklet</a><a href="#research">Research</a></nav>
+<nav id="nav" class="w" aria-label="Main"><a href="#abstract">Abstract</a><a href="#collection">Mosques<i> collection</i></a><a href="#booklet">Booklet</a><a href="#research">Research</a><a href="#process">Process</a></nav>
 
 <main id="abstract" tabindex="-1">
 <style>
@@ -74,7 +74,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 </main>
 
 <main id="research" tabindex="-1" hidden><div id="rs"></div><p class="w" id="rl" role="status" style="padding-block:40px">Loading the research.</p></main>
-<style>footer{background:#0b0b0b;color:#cfcfcf;font-size:14px;border-top:1px solid #444}footer .w{padding-block:22px 34px;display:flex;justify-content:space-between;gap:6px 28px;flex-wrap:wrap}#rs{min-height:0}</style>
+<main id="process" tabindex="-1" hidden><div id="ps"></div><p class="w" id="pl" role="status" style="padding-block:40px">Loading.</p></main>
+<style>footer{background:#0b0b0b;color:#cfcfcf;font-size:14px;border-top:1px solid #444}footer .w{padding-block:22px 34px;display:flex;justify-content:space-between;gap:6px 28px;flex-wrap:wrap}#rs,#ps{min-height:0}</style>
 <footer><div class="w"><span>Abdulmuhsin Alhassan</span><span>ARCH 485 Architectural Research, Kuwait University, Fall 2026/2027</span></div></footer>
 </div>
 <style>
@@ -101,7 +102,7 @@ const M=[
 ['fatima','Al-Shaikha Fatima Mosque','Fatima',[['Outside'],['Vestibule','2.5 m'],['Blue dome','9.5 m'],['Book corridor','3.2 m'],['Main prayer hall','17 m'],['Mihrab']]]];
 // picture sizes in pixels, 20 pixels are 1 metre (made by crew/website/six.py and pics.py)
 const Z={hessa:{section:[1040,707],front:[1001,707],plan:[1040,1029]},rashid:{section:[1340,873],front:[1120,878],plan:[1340,1032]},saddah:{section:[1220,550],front:[1214,550],plan:[1220,1178]},waqayan:{section:[1130,575],front:[860,575],plan:[1130,807]},manaei:{section:[750,348],front:[504,345],plan:[750,535]},fatima:{section:[1340,687],front:[960,684],plan:[1340,998]}};
-const $=i=>document.getElementById(i),P=['abstract','collection','booklet','research'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),P=['abstract','collection','booklet','research','process'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 history.scrollRestoration='manual';
 $('row').innerHTML=M.map(([k,n,s])=>{const[w,h]=Z[k].section;return`<a href="#${k}" style="flex:${w} 1 0"><img src="img/${k}_section.webp" width="${w}" height="${h}" alt="${n}, section"><span>${s}</span></a>`}).join('');
 const al=n=>n.replace(/(Al-\w+)/g,'<span>$1</span>');
@@ -128,21 +129,21 @@ const TT='From Entrance to Mihrab',pos={},last={};let page='abstract',view=null,
 function read(){const[a,at='']=location.hash.slice(1).split('@'),k=a.replace(/-(video|film)$/,''),m=M.findIndex(q=>q[0]===k);let q;
  if(m>=0)return{m,film:k!==a,at:/^[\w=.,&-]*$/.test(at)?at:''};
  if(q=/^booklet(?:-(\d+))?$/.exec(a))return{page:'booklet',p:q[1]?Math.min(120,Math.max(1,+q[1])):0};
- if(q=/^research(?:-([\w-]+))?$/.exec(a))return{page:'research',part:q[1]||''};
+ if(q=/^(research|process)(?:-([\w-]+))?$/.exec(a))return{page:q[1],part:q[2]||''};
  if(a==='scale')return{page:'collection',to:'scale'};
  return{page:a==='mosques'||a==='collection'?'collection':'abstract'}}
 function show(){const r=read(),st=history.state,back=!!(st&&st.n),was=view;if(here&&!was)pos[here]=last[page]=scrollY;
  here=back?st.n:Date.now()+'.'+seq++;if(!back)history.replaceState({n:here},'');
  if(r.m>=0){if(!was){from=document.activeElement;if($('booklet').classList.contains('full')){wasFull=true;full(false);if(document.fullscreenElement)document.exitFullscreen()}
-   const b=$('bk'),w={booklet:'booklet',research:'research'}[page];b.hidden=!w;if(w){b.href='#'+w;b.innerHTML=`Back<span>&nbsp;to the ${w}</span>`;b.setAttribute('aria-label','Back to the '+w)}}
+   const b=$('bk'),w={booklet:'booklet',research:'research',process:'process'}[page];b.hidden=!w;if(w){b.href='#'+w;b.innerHTML=`Back<span>&nbsp;to the ${w}</span>`;b.setAttribute('aria-label','Back to the '+w)}}
   view=r;$('view').hidden=false;$('site').hidden=true;document.body.style.overflow='hidden';mosque(r);return}
  view=null;$('view').hidden=true;$('site').hidden=false;document.body.style.overflow='';$('fr').replaceChildren();$('vd').replaceChildren();
  const same=was&&r.page===page,y=back&&pos[here]!=null?pos[here]:same&&!r.to&&!r.part?last[page]||0:null;page=r.page;
  if(page!=='booklet'){full(false);if(document.fullscreenElement)document.exitFullscreen()}
  for(const i of P)$(i).hidden=i!==page;for(const a of $('nav').children)a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- document.title={abstract:TT+': Drawing the Journey Through Mosques in Kuwait',collection:'Mosques collection | '+TT,booklet:'Booklet | '+TT,research:'Research | '+TT}[page];
+ document.title={abstract:TT+': Drawing the Journey Through Mosques in Kuwait',collection:'Mosques collection | '+TT,booklet:'Booklet | '+TT,research:'Research | '+TT,process:'Process | '+TT}[page];
  scrollTo(0,y||0);if(r.to&&y==null)$(r.to).scrollIntoView();
- if(page==='research')research(r.part,y);
+ if(page==='research'||page==='process')research(r.part,y,page);
  if(page==='booklet'){book(r.p,!was);if(was&&wasFull)full(true)}wasFull=false;
  if(was&&from&&from.isConnected){from.focus({preventScroll:true});from=null}}
 // a mosque: its model or its film
@@ -163,13 +164,13 @@ function frame(k,n,u){const f=document.createElement('iframe');f.src=u;f.dataset
 addEventListener('message',e=>{const f=$('fr').firstChild,d=e.data;if(!f||e.source!==f.contentWindow||!d||typeof d!=='object')return;if(d.ready)delete f.dataset.bad;else if(d.error)f.dataset.bad='1'});
 
 // the Research tab: its files load when it opens the first time. If they are missing, the tab goes away
-let rs=null;const tab=[...$('nav').children].pop();
-const noRS=()=>{rs=null;tab.hidden=true;if(page==='research'&&!view){history.replaceState(history.state,'','#abstract');show()}};
+let rs=null;const tabs=[...$('nav').children].slice(-2);
+const noRS=()=>{rs=null;tabs.forEach(t=>t.hidden=true);if((page==='research'||page==='process')&&!view){history.replaceState(history.state,'','#abstract');show()}};
 const add=(t,o)=>new Promise((ok,no)=>{const s=Object.assign(document.createElement(t),o);s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
-async function research(part,y){const first=!rs;
+async function research(part,y,pg='research'){const first=!rs,H=$(pg==='process'?'ps':'rs'),L=$(pg==='process'?'pl':'rl');
  try{await(rs||(rs=Promise.all([add('link',{rel:'stylesheet',href:'research/style.css'}),add('script',{src:'research/index.js'})])));if(typeof RS==='undefined')throw 0}catch{noRS();return}
- if(page!=='research'||view)return;if(!first&&y!=null&&$('rs').firstChild)return;
- try{await RS.open($('rs'),part)}catch(e){console.error(e);if(!$('rs').firstChild){noRS();return}}$('rl').hidden=true;if(y&&page==='research'&&!view)scrollTo(0,y)}
+ if(page!==pg||view)return;if(!first&&y!=null&&H.firstChild&&H.querySelector('.rs-part'))return;
+ try{await RS.open(H,part,pg)}catch(e){console.error(e);if(!H.firstChild){noRS();return}}L.hidden=true;if(y&&page===pg&&!view)scrollTo(0,y)}
 if(location.protocol.startsWith('http'))addEventListener('load',()=>fetch('research/index.js',{method:'HEAD'}).then(q=>{if(!q.ok&&!rs)noRS()}).catch(()=>{}));
 
 // the booklet: 120 pages, pictures load a few pages ahead. A phone held upright shows one page, everything else shows the spread

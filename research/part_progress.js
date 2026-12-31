@@ -1,5 +1,5 @@
 // Part 1, Progress: earlier models beside the models now. Pictures only of the models, the sections and the films.
-RS.add({id:'progress',n:1,title:'Progress',intro:'The models did not start the way they look now. These are earlier states beside the final ones.',mount(el){
+RS.add({id:'progress',tab:'process',n:1,title:'Progress',intro:'The models did not start the way they look now. These are earlier models beside the final ones.',mount(el){
 const h=RS.el,fig=(t,p,...k)=>h('article',{class:'rs-fig'},h('div',{class:'rs-head'},h('h3',{},t),p?h('p',{},p):null),...k);
 const row=(n,L)=>h('div',{class:'pg-row pg-'+n},L.map(([i,c])=>RS.pic(i+'.webp',c,c)));
 const X=[
@@ -13,7 +13,9 @@ const X=[
 ['Chandeliers are not cut','A chandelier hangs in the room. It is not part of the building, so it should not be black in the section. This is Al-Rashid.','making_lamp']];
 el.append(h('style',{},`.pg-row{display:grid;gap:20px;align-items:end}.pg-3{grid-template-columns:repeat(3,minmax(0,1fr))}.pg-2{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-row img{display:block;width:100%;height:auto;border:1px solid var(--g3)}.pg-row figcaption{font-weight:500;color:var(--k)}
 .pg-log{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px}.pg-log h4{font-size:20px;margin-bottom:8px}.pg-log .p{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:end}.pg-log img{border:1px solid var(--g3)}
-@media(max-width:1000px){.pg-log{grid-template-columns:1fr}}@media(max-width:600px){.pg-3,.pg-2{grid-template-columns:1fr;gap:26px}}`),
+.pg-six{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px}.pg-six h4{font-size:20px;margin-bottom:10px}.pg-six .pg-row{gap:8px}
+@media(max-width:1000px){.pg-log,.pg-six{grid-template-columns:1fr}}@media(max-width:600px){.pg-3,.pg-2{grid-template-columns:1fr;gap:26px}.pg-six .pg-2{grid-template-columns:1fr 1fr;gap:6px}}`),
+fig('Six early models, and the models now','The first models were simple boxes with the right lengths and heights. On the left is an early model, on the right the model now, from the same kind of place.',h('div',{class:'pg-six'},RS.order.map(k=>h('div',{},h('h4',{},RS.names[k]),h('div',{class:'pg-row pg-2'},RS.pic('progress_early_'+k+'.webp','An early model of '+RS.names[k],'Early model'),RS.pic('progress_now_'+k+'.webp','The model of '+RS.names[k]+' now','Model now')))))),
 fig('Hessa: three models','Hessa was the first mosque I modelled. This is the same building, three times.',row(3,[['progress_hessa_1','The first model'],['progress_hessa_2','The second model'],['progress_hessa_3','The model now']])),
 fig('Hessa: three sections','Each of the three models, cut along the walk.',row(3,[['progress_hsec_1','The first model'],['progress_hsec_x','The second model. The dome has two layers.'],['making_dome_b','The model now. One dome, 17.7 m high.']])),
 fig('Al-Manaei: two models',null,row(2,[['progress_manaei_1','An early model'],['progress_manaei_2','The model now']])),
