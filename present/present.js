@@ -31,7 +31,13 @@ function make(s,mode){const e=el('div',`pt-s pt-${s.type} ${s.type==='black'||s.
     k.hidden=true;f=el('iframe');f.title='3D model';f.src=u;f.dataset.u=u;e.append(f);e.frame=f};
    // a guest on a phone: the model would catch every swipe, so it is a link
    e.link=q=>{if(k.firstChild)return;const a=el('a','','Open the 3D model');a.href='#'+q.model+(q.at?'@'+q.at:'');k.append(a)}}}
+ // stops: leave the slide for a place on the website (a model, a page) and come back with one button. [words, address]
+ if(s.stops&&(mode==='view'||mode==='now')){const b=el('div','pt-stops');for(const[t,h]of s.stops){const a=el('a','',t);a.href=h;a.onclick=ev=>{ev.preventDefault();ev.stopPropagation();mode==='view'?stop(t,h):line.say({k:'stop',t,h})};b.append(a)}e.append(b)}
  return e}
+let SO=null;
+function unstop(){if(!SO)return;SO.remove();SO=null;W.focus()}
+function stop(t,h){unstop();if(!/^#[a-z0-9@=.,&-]+$/.test(h))return;const o=SO=el('div','pt-stop'),bar=el('div','pt-stopbar'),b=el('button','','\u2039 Back to the slide'),f=el('iframe');b.type='button';b.onclick=unstop;bar.append(b,el('span','',t));
+ f.title=t;f.allow='fullscreen';f.src=location.pathname+location.search+h;o.append(bar,f);D.body.append(o)}
 
 // ---------- the line between the two windows: opener, BroadcastChannel and localStorage, all at once. Every message may come three times, that is harmless
 const line={kids:new Set,bc:null,on:null,
@@ -44,7 +50,7 @@ const line={kids:new Set,bc:null,on:null,
  close(){removeEventListener('message',this.m);removeEventListener('storage',this.s);safe(()=>this.bc&&this.bc.close());this.bc=this.on=null;this.kids.clear()}};
 
 // ---------- keys, a clicker and touch. f(c,i): n next, p back, b blank, g go to slide i, f full screen, l list
-function hands(f,box,tap){let num='',nt=0;const key=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches&&e.target.matches('input,textarea'))return;const k=e.key,c={ArrowRight:'n',ArrowDown:'n',PageDown:'n',' ':'n',ArrowLeft:'p',ArrowUp:'p',PageUp:'p',Backspace:'p',b:'b',B:'b','.':'b',f:'f',F:'f',l:'l',L:'l',Escape:'x',Home:'g',End:'g'}[k];
+function hands(f,box,tap){let num='',nt=0;const key=e=>{if(SO){if(e.key==='Escape'){e.preventDefault();unstop()}return}if((e.key==='o'||e.key==='O')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const a=D.querySelector('.pt-v .pt-on .pt-stops a,#pt-now .pt-stops a');if(a){e.preventDefault();if(!e.repeat)a.click()}return}if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches&&e.target.matches('input,textarea'))return;const k=e.key,c={ArrowRight:'n',ArrowDown:'n',PageDown:'n',' ':'n',ArrowLeft:'p',ArrowUp:'p',PageUp:'p',Backspace:'p',b:'b',B:'b','.':'b',f:'f',F:'f',l:'l',L:'l',Escape:'x',Home:'g',End:'g'}[k];
   if(/^\d$/.test(k)){num+=k;clearTimeout(nt);nt=setTimeout(()=>num='',2500);return}
   if(k==='Enter'){if(num){e.preventDefault();f('g',+num-1);num='';return}if(D.activeElement&&D.activeElement.matches('button,a,label'))return;e.preventDefault();if(!e.repeat)f('n');return}
   if(!c)return;if(c!=='x')e.preventDefault();if(e.repeat)return;k==='Home'?f('g',0):k==='End'?f('g',S.length-1):f(c)};
@@ -74,6 +80,7 @@ function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box)
   on.classList.add('pt-on');on.go(q.s,q.t);box.classList.toggle('pt-dark',q.b);keep('viewer',q)}
  const own=(c,i)=>{if(c==='b'){q.b=!q.b;draw();return}const m=move(q,c,i);if(!m)return;q={...m,b:false,t:S[m.i].type==='video'&&(m.s||S[m.i].start==='now')?Date.now():0};draw()};
  line.open((d,src)=>{if(src&&box.contains(D.activeElement)&&L.size&&[...L.values()].some(e=>e.frame&&e.frame.contentWindow===src))return;
+  if(d.k==='stop'){stop(String(d.t||''),String(d.h||''));return}if(d.k==='unstop'){unstop();return}
   if(d.k!=='st')return;heard=Date.now();if(d.re)got.delete(d.re);const first=!pid;
   if(d.v>v){v=d.v;pid=d.p;q={i:lim(d.i),s:d.s|0,b:!!d.b,t:+d.t||0};draw()}else if(first){pid=d.p;draw()}
   line.say({k:'here',i:q.i,s:q.s,b:q.b,v,w:innerWidth,h:innerHeight,f:!!D.fullscreenElement||innerHeight>=screen.height-2})});

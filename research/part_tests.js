@@ -69,7 +69,7 @@ const whatif=()=>{const c=O('rashid').air,lo=c[0].filter(q=>q[0]>13&&q[0]<21&&Ma
   say('what the change does to the section and to the view.','what I would feel there. I never walked in this one.'))};
 
 // ---------- 5 lamps
-const lamps=()=>{const L=T.lamps,pl=[['hessa','Hessa','hessa','Dome',20,'“A big chandelier almost closes the gap between me and the dome.”'],['rashid','Al-Rashid','rashid','Dome',0,''],['saddahshoe','Al-Saddah, vestibule','saddah','Vestibule',48,'“I notice that what hangs in a room changes how high the room feels.”'],['saddah','Al-Saddah, main hall','saddah','Dome',0,'']];const box=el('div');
+const lamps=()=>{const L=T.lamps,pl=[['hessa','Hessa','hessa','Dome',20,'“A big chandelier almost closes the gap between me and the dome.”'],['rashid','Al-Rashid','rashid','Dome',0,''],['saddahshoe','Al-Saddah, vestibule','saddah','Vestibule',48,'“What hangs in a room changes how high the room feels.”'],['saddah','Al-Saddah, main hall','saddah','Dome',0,'']];const box=el('div');
  const put=i=>{const[n,t,k,room,pg,q]=pl[i],sp=RD.mosques[k].spaces.flatMap(s=>[s,...(s.inner||[])]).find(s=>s.name===room);
   box.replaceChildren(el('div',{class:'rst-two'},pic(`tests_lamps_${n}_on.webp`,t+', with the lamps','With the lamps'),pic(`tests_lamps_${n}_off.webp`,t+', without the lamps','Without the lamps, only in the model')),
    el('p',{class:'rst-read'},el('span',{},el('b',{},f1(L[n])+' m ',src('model')),'free height under the lowest lamp, read from the model'),el('span',{},el('b',{},(sp.height_src==='about'||sp.src==='about'?'about ':'')+sp.height+' m ',src(sp.height_src||sp.src)),room==='Dome'?'height of the dome':'height of the ceiling')),

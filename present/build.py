@@ -5,7 +5,7 @@ P = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(P)
 bad, note = [], []
 d = json.load(open(P + '/slides.json', encoding='utf-8')); S = d['slides']; ids = set()
 NEED = dict(picture=['src'], words=['words'], number=['number'], black=[], video=['src'], drawing=['svg'], model=['model'])
-KNOWN = set('id type name time ground src alt fit words small side reveal number unit poster loop start more svg model at'.split())
+KNOWN = set('id type name time ground src alt fit words small side reveal number unit poster loop start more svg model at stops'.split())
 def real(s, k):
     f = s.get(k)
     if not f: return
@@ -28,6 +28,8 @@ for n, s in enumerate(S, 1):
         if k in s and s[k] not in ok: bad.append(f'{i}: {k} can only be {", ".join(ok)}')
     if t == 'video' and not s.get('poster'): note.append(f'{i}: a film without poster is black before it plays')
     for k in ('src', 'poster', 'svg'): real(s, k)
+    for q in s.get('stops', []):
+        if not (isinstance(q, list) and len(q) == 2 and all(isinstance(x, str) for x in q) and re.fullmatch(r'#[a-z0-9@=.,&-]+', q[1])): bad.append(f'{i}: a stop is [words, address on the website that starts with #]')
     for m in s.get('more', []): real({'id': i, 'more': m}, 'more')
     if t == 'drawing' and s.get('svg') and not bad:
         v = open(os.path.join(SITE, s['svg']), encoding='utf-8').read(); v = re.sub(r'<\?xml.*?\?>|<!DOCTYPE.*?>|<!--.*?-->', '', v, flags=re.S).strip()
