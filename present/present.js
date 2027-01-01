@@ -36,7 +36,7 @@ function make(s,mode){const e=el('div',`pt-s pt-${s.type} ${s.type==='black'||s.
  return e}
 let SO=null;
 function unstop(){if(!SO)return;SO.remove();SO=null;W.focus()}
-function stop(t,h){unstop();if(!/^#[a-z0-9@=.,&-]+$/.test(h))return;const o=SO=el('div','pt-stop'),bar=el('div','pt-stopbar'),b=el('button','','\u2039 Back to the slide'),f=el('iframe');b.type='button';b.onclick=unstop;bar.append(b,el('span','',t));
+function stop(t,h){unstop();if(!/^#[a-z0-9@=.,&-]+$/.test(h))return;if(matchMedia('(pointer:coarse)').matches||innerWidth<820){safe(()=>sessionStorage.setItem('pt-back',location.hash));location.hash=h;return}const o=SO=el('div','pt-stop'),bar=el('div','pt-stopbar'),b=el('button','','\u2039 Back to the slide'),f=el('iframe');b.type='button';b.onclick=unstop;bar.append(b,el('span','',t));
  f.title=t;f.allow='fullscreen';f.src=location.pathname+location.search+h;o.append(bar,f);D.body.append(o)}
 
 // ---------- the line between the two windows: opener, BroadcastChannel and localStorage, all at once. Every message may come three times, that is harmless
@@ -70,7 +70,7 @@ const keep=(r,o)=>safe(()=>history.replaceState({...history.state,pt:o},'',`#${r
 const kept=()=>history.state&&history.state.pt;
 
 // ---------- VIEWER
-function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box);const k=kept();let q={i:lim(k&&n==null?k.i:(n||1)-1),s:0,b:false,t:0},v=0,pid=null,heard=0;const got=new Set;let cur=null,ft=0;if(k&&k.i===q.i){q.s=Math.min(k.s||0,steps(S[q.i]));q.b=!!k.b;q.t=k.t||0}
+function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box);if(matchMedia('(pointer:coarse)').matches||innerWidth<820){const x=el('a','pt-x','\u00d7');x.href='#abstract';x.setAttribute('aria-label','Leave the slides');box.append(x)}const k=kept();let q={i:lim(k&&n==null?k.i:(n||1)-1),s:0,b:false,t:0},v=0,pid=null,heard=0;const got=new Set;let cur=null,ft=0;if(k&&k.i===q.i){q.s=Math.min(k.s||0,steps(S[q.i]));q.b=!!k.b;q.t=k.t||0}
  const L=new Map,key=i=>{const s=S[i];if(s.type!=='model')return'i'+i;while(i&&S[i-1].type==='model'&&S[i-1].model===s.model)i--;return'm'+i};
  const put=i=>{const g=key(i);let e=L.get(g);if(!e){e=make(S[i],'view');L.set(g,e);box.append(e)}return e};
  function draw(){const s=S[q.i],on=put(q.i),want=new Set([key(q.i)]);if(on!==cur){clearTimeout(ft);for(const e of L.values())e.classList.remove('pt-was');if(cur){const o=cur;o.classList.add('pt-was');for(const[g,e]of L)if(e===o)want.add(g);ft=setTimeout(()=>o.classList.remove('pt-was'),400)}cur=on}
@@ -149,8 +149,12 @@ let tabs=[...D.querySelectorAll('a[href="#present"]')];
 if(!tabs.length){const s=el('style');s.textContent='#nav .pt-tab{margin-left:auto}.pt-foot{color:inherit;min-height:44px;display:none;align-items:center;text-underline-offset:4px}@media(max-width:700px){#nav .pt-tab{display:none}.pt-foot{display:inline-flex}.pt-foot[hidden]{display:none}}';D.head.append(s);
  for(const[c,w]of[['pt-tab','#nav'],['pt-foot','#site>footer>.w']]){const h=D.querySelector(w);if(h){const a=el('a',c,'Present');a.href='#present';h.append(a);tabs.push(a)}}}
 let turn=0;
-async function go(){const r=route(),me=++turn;if(end){end();end=null}if(root){root.remove();root=null}
- if(!r){hide(false);return}const big=r[1]!=='present';hide(big);if(big)D.body.style.overflow='hidden';
+function ret(h){let a=D.getElementById('pt-ret');if(!h){if(a)a.remove();D.documentElement.classList.remove('pt-ret');return}
+ if(!D.getElementById('pt-ret-s')){const s=el('style');s.id='pt-ret-s';s.textContent="#pt-ret{position:fixed;left:0;right:0;top:0;z-index:200;height:40px;display:flex;align-items:stretch;background:#0b0b0b;font:700 15px/1 'Space Grotesk',Arial,sans-serif}#pt-ret a{flex:1;display:flex;align-items:center;padding:0 14px 0 max(14px,env(safe-area-inset-left));color:#fff;text-decoration:none}#pt-ret button{width:48px;margin-right:env(safe-area-inset-right);background:none;border:0;color:#fff;font:400 24px/1 Arial,sans-serif}html.pt-ret #view{top:40px}html.pt-ret body{padding-top:40px}html.pt-ret #nav{top:40px}";D.head.append(s)}
+ if(!a){a=el('div');a.id='pt-ret';const l=el('a','','\u2039 Back to the slides'),x=el('button','','\u00d7');x.type='button';x.setAttribute('aria-label','Stay on the website');x.onclick=()=>{safe(()=>sessionStorage.removeItem('pt-back'));ret(null)};a.append(l,x);D.body.append(a)}
+ a.firstChild.href=h;D.documentElement.classList.add('pt-ret')}
+async function go(){const r=route(),me=++turn;{let bk=null;safe(()=>{bk=sessionStorage.getItem('pt-back')});if(r){safe(()=>sessionStorage.removeItem('pt-back'));ret(null)}else ret(bk&&/^#viewer(-\d+)?$/.test(bk)?bk:null)}if(end){end();end=null}if(root){root.remove();root=null}
+ if(!r){hide(false);D.body.style.overflow='';return}const big=r[1]!=='present';hide(big);if(big)D.body.style.overflow='hidden';
  try{await load()}catch(e){console.error(e);hide(false);for(const a of tabs)a.hidden=true;location.hash='#abstract';return}if(me!==turn)return;
  const n=r[2]?+r[2]:null;end=r[1]==='present'?home():r[1]==='viewer'?viewer(n):await presenter(n)}
 addEventListener('hashchange',go);go()})();
