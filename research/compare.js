@@ -1,0 +1,17 @@
+// Method: my photograph over the model, and the first model over the model now. One slider for each group, nothing else to press
+(()=>{
+const O=['hessa','rashid','saddah','waqayan','manaei','fatima'],FN={hessa:'Hessa Zaid Al-Subaiei Mosque',rashid:'Abdulaziz Al-Rashid Mosque',saddah:'Al-Saddah Mosque',waqayan:'Al-Waqayan Mosque',manaei:'Al-Manaei Mosque',fatima:'Al-Shaikha Fatima Mosque'};
+const ST={hessa:['Outside','Vestibule','Front prayer hall','Main prayer hall','Mihrab'],rashid:['Outside','Vestibule','Front prayer hall','Main prayer hall','Mihrab'],saddah:['Outside','Vestibule','Front prayer hall','Main prayer hall','Mihrab'],waqayan:['Outside','Front prayer hall','Low part','Main prayer hall','Mihrab'],manaei:['Entrance','Courtyard','Liwan','Prayer hall','Mihrab'],fatima:['Outside','Vestibule','Blue dome','Book corridor','Main prayer hall','Mihrab']};
+const IN={hessa:[1,4],rashid:[4,5],saddah:[2,4],waqayan:[1,2],manaei:[3,4],fatima:[1,3]},I='research/img/';
+const pic=(a,b,w,h,alt,cap)=>`<figure><div class="cw" style="aspect-ratio:${w}/${h}"><img src="${b}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt[1]}"><img class="a" src="${a}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt[0]}"></div><figcaption>${cap}</figcaption></figure>`;
+function group(el,l,r,html){const g=document.createElement('div');g.className='cg';g.innerHTML=`<div class="cb"><input type="range" min="0" max="100" step=".5" value="50" aria-label="${l} or ${r}"><p aria-hidden="true"><span>${l}</span><span>${r}</span></p></div>${html}`;el.append(g);
+ const q=g.querySelector('input'),set=v=>g.style.setProperty('--x',v+'%');set(50);let hand=false;q.addEventListener('input',()=>{hand=true;set(100-q.value)});
+ // with a mouse the line follows the mouse on one picture
+ g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.cw');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--x',((e.clientX-b.left)/b.width*100).toFixed(1)+'%')});
+ g.addEventListener('pointerout',e=>{const c=e.target.closest('.cw');if(c&&!c.contains(e.relatedTarget))c.style.removeProperty('--x')});
+ // it moves once by itself when it is first seen
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((k,o)=>{if(!k.some(e=>e.isIntersecting))return;o.disconnect();let a;const st=n=>{a??=n;const t=(n-a-500)/3200;if(hand)return;if(t>0){const v=50+45*Math.sin(Math.min(1,t)*Math.PI*2);q.value=v;set(100-v)}if(t<1)requestAnimationFrame(st)};requestAnimationFrame(st)},{threshold:.4}).observe(g.querySelector('.cw'))}
+window.Compare=(a,b)=>{
+ group(a,'Photograph','Model',O.map(k=>`<h3>${FN[k]}</h3><div class="cr" style="--n:${ST[k].length}">${ST[k].map((n,i)=>pic(`models/stops/${k}_${i+1}.webp`,`${I}pair_${k}_${i+1}.webp`,600,800,['My photograph: '+n,'The model from the same place'],n)).join('')}</div>`).join(''));
+ group(b,'First model','Model now',`<h3>From outside</h3><div class="cr wd">${O.map(k=>pic(`${I}first_a_${k}.webp`,`${I}first_b_${k}.webp`,1120,788,['The first model of '+FN[k],'The model now'],FN[k])).join('')}</div><h3>From the place of my photographs</h3><div class="cr">${O.flatMap(k=>IN[k].map(n=>pic(`${I}first_in_${k}_${n}.webp`,`${I}pair_${k}_${n}.webp`,600,800,['The first model of '+FN[k],'The model now'],`${FN[k]}<span>${ST[k][n-1]}</span>`))).join('')}</div>`)};
+})();
