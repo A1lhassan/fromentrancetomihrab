@@ -1,5 +1,5 @@
 // part 6: drawings taken from the six 3D models. Pictures and outlines are computed by /crew/drawings/make.py, nothing is drawn by hand.
-RS.add({id:'drawings',n:6,title:'Drawings from the models',intro:'The six 3D models, drawn in other ways to see height and proportion.',async mount(el){
+RS.add({id:'drawings',n:3,title:'Drawings',intro:'The six 3D models, drawn in other ways to see height and proportion.',async mount(el){
 const E=RS.el,N=RS.order;
 if(!window.RSD)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=RS.here+'img/drawings_data.js';s.onload=ok;s.onerror=()=>no(Error('drawings_data.js'));document.head.append(s)});
 const D=window.RSD,K=N.filter(k=>D[k]&&D[k].long),has=(k,q)=>D[k]&&D[k][q],P=(k,q)=>RS.here+`img/drawings_${k}_${q}.webp`;
@@ -48,11 +48,11 @@ const lab=(x,y,t,at={})=>E('text',{x,y,'font-size':13,...at},t);
 // ---------- six on one line
 {const V=[['long','Section','long section, entrance on the right, mihrab on the left'],['plan','Plan','plan, entrance on the right, mihrab on the left'],['front','Front','front']];let v=0;
  const box=E('div',{});const show=()=>{const[q,,alt]=V[v],W=k=>D[k][q].box[1]-D[k][q].box[0];
-  box.replaceChildren(RS.fit(w=>{const tot=K.reduce((a,k)=>a+W(k),0),gap=22,s=Math.max((w-gap*(K.length-1)-4)/tot,w>900?6.4:5.2),top=Math.max(...K.map(k=>q==='plan'?(D[k].plan.box[3]-D[k].plan.box[2]):D[k][q].box[3]));
+  box.replaceChildren(RS.fit(w=>{const tot=K.reduce((a,k)=>a+W(k),0),gap=22,s=Math.max((w-gap*(K.length-1)-4)/tot,w>900?3.6:5.2),top=Math.max(...K.map(k=>q==='plan'?(D[k].plan.box[3]-D[k].plan.box[2]):D[k][q].box[3]));
    return E('div',{},RS.wide(tot*s+gap*(K.length-1),false,E('div',{class:'dw-line',style:q==='plan'?'align-items:center':''},K.map(k=>{const b=D[k][q].box,lift=q==='plan'?0:-b[2]*s;return E('figure',{style:`width:${(W(k)*s).toFixed(1)}px`},img(k,q,`${RS.names[k]}: ${alt}`,{style:`width:100%;height:auto`}))})),
      E('div',{class:'dw-line'},K.map(k=>E('div',{class:'dw-cap',style:`width:${(W(k)*s).toFixed(1)}px;flex:none`},RS.short[k])))),bar(s))}))};
  show();
- el.append(fig('Six on one ground line','All six mosques at one scale. Black is what the cut goes through.',E('div',{class:'dw-ctl'},RS.choose(V.map(q=>q[1]),i=>{v=i;show()})),box,note('In the section and the plan the entrance is on the right and the mihrab is on the left. Palm trees and people are left out.')))}
+ el.append(fig('Six on one ground line','All six mosques at one scale. Black is what the cut goes through.',E('div',{class:'dw-ctl'},RS.choose(V.map(q=>q[1]),i=>{v=i;show()})),E('p',{class:'rs-note rs-small rs-hint'},'Swipe the drawing sideways to see all six.'),box,note('In the section and the plan the entrance is on the right and the mihrab is on the left. Palm trees and people are left out.')))}
 
 // ---------- sheet: section, plan, front in white lines
 {let c=0;const box=E('div',{});const show=()=>{const k=K[c],a=D[k].long.box,p=D[k].plan.box,f=D[k].front.box;
@@ -87,7 +87,7 @@ el.append(fig('The space as a solid','The walls are taken away. Only the space i
 
 // ---------- ceiling plan
 {const tone=h=>Math.round(255*(1-(.10+.90*Math.pow(Math.min(1,h/18),1.15)))),st=[2.5,3.5,5,7,9,12,15,17];
- el.append(fig('Looking up','The ceiling seen from the floor. Dark is high, light is low.',E('div',{class:'dw-ctl',style:'gap:0',role:'img','aria-label':'Grey tones and their heights in metres'},st.map(h=>E('div',{style:'flex:0 1 74px'},E('div',{style:`height:34px;background:rgb(${tone(h)},${tone(h)},${tone(h)})`}),E('div',{style:'font-size:14px;margin-top:6px'},h+' m')))),six('ceil','ceiling plan, dark is high',k=>`highest point ${num(D[k].ceil.top)} m${D[k].ceil.sky?', courtyard open to the sky':''}`),note('Heights here are read from the 3D models. The mihrab is at the top and the entrance is at the bottom. The white part of Al-Manaei is its open courtyard.')))}
+ el.append(fig('Looking up','The ceiling seen from the floor. Dark is high, light is low.',E('div',{class:'dw-ctl',style:'gap:0',role:'img','aria-label':'Grey tones and their heights in metres'},st.map(h=>E('div',{style:'flex:0 1 74px'},E('div',{style:`height:34px;background:rgb(${tone(h)},${tone(h)},${tone(h)})`}),E('div',{style:'font-size:14px;margin-top:6px'},h+' m')))),six('ceil','ceiling plan, dark is high',k=>`highest point ${num(D[k].ceil.top)} m${D[k].ceil.sky?', courtyard open to the sky':''}`),note('Heights here are read from the 3D models. The mihrab is at the top and the entrance is at the bottom. Around the rooms, black is outside, and in Fatima white is outside. The large black part of Al-Manaei is its open courtyard.')))}
 
 // ---------- worm's eye
 el.append(fig('Seen from below','The floor is taken away and you look up into the rooms. The black line is the wall, cut 1\u00a0m above the floor.',six('worm','seen from below without the floor',null),note('The lamps are left out so that the ceiling can be read.')));

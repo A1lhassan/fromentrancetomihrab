@@ -1,0 +1,26 @@
+﻿walk,mosque,space,part of,length m,length source,width m,width source,height m,height source,width to height,height compared with the room before,door height into it m,door source,my words,booklet page,metres from the entrance in the model,note
+1,Hessa Zaid Al-Subaiei Mosque,Vestibule,,3,collected on site,10,read from the 3D model,3.7,collected on site,2.7,,3.3,read from the 3D model,The first room feels compressed.,17,1.5,
+1,Hessa Zaid Al-Subaiei Mosque,Front prayer hall,,11,collected on site,30,Google Maps,3.3,collected on site,9.1,0.9,2.35,read from the 3D model,I speed through it.,18,8.7,
+1,Hessa Zaid Al-Subaiei Mosque,Main prayer hall,,16.6,collected on site,30,Google Maps,5.5,collected on site,5.5,1.7,2.35,read from the 3D model,"The jump does not feel big, and the room does not feel wider.",19,22.8,
+1,Hessa Zaid Al-Subaiei Mosque,Raised middle,main prayer hall,,,10,read from the 3D model,7.3,collected on site,,,,,,,22.8,
+1,Hessa Zaid Al-Subaiei Mosque,Dome,main prayer hall,,,8,read from the 3D model,17.7,collected on site,,,,,,,22.9,
+2,Abdulaziz Al-Rashid Mosque,Vestibule,,2.6,collected on site,12.4,read from the 3D model,9.7,collected on site,1.3,,3.6,read from the 3D model,"It is a small room, only for shoes, and it is very tall for how small it is.",30,1.5,
+2,Abdulaziz Al-Rashid Mosque,Front prayer hall,,11,collected on site,25.9,read from the 3D model,6,collected on site,4.3,0.6,2.06,read from the 3D model,It hugs me.,33,8.7,width in the model goes from 11.2 to 25.9 m
+2,Abdulaziz Al-Rashid Mosque,Low part,,6,collected on site,25.9,read from the 3D model,3.6,collected on site,7.2,0.6,,,"Before the main hall, the ceiling comes down to the lowest point of this walk.",34,17.2,
+2,Abdulaziz Al-Rashid Mosque,Main prayer hall,,21,collected on site,40,Google Maps,8.2,collected on site,4.9,2.3,2.06,read from the 3D model,"I feel relief, and I feel monumentality.",34,31.2,
+2,Abdulaziz Al-Rashid Mosque,Dome,main prayer hall,,,15,collected on site,16.2,collected on site,,,,,,,31.1,
+3,Al-Saddah Mosque,Vestibule,,2.3,collected on site,11.4,read from the 3D model,5.7,collected on site,2,,4.7,read from the 3D model,"This one is a rational height, one I can accept.",48,1.1,
+3,Al-Saddah Mosque,Front prayer hall,,17.6,collected on site,21.8,collected on site,5.1,collected on site,4.3,0.9,2.95,read from the 3D model,There is no fuss.,49,11.5,
+3,Al-Saddah Mosque,Main prayer hall,,22.5,collected on site,45.6,collected on site,7.3,collected on site,6.2,1.4,2.68,read from the 3D model,The main hall is wide. I would not call it monumental.,51,31.9,
+3,Al-Saddah Mosque,Dome,main prayer hall,,,8,read from the 3D model,14,"about, estimated",,,,,,,31.6,
+4,Al-Waqayan Mosque,Front prayer hall,,7.5,collected on site,13,collected on site,13.6,collected on site,1,,3.1,read from the 3D model,"a shocking skylight: really big, really high",65,3.6,13.6 m is under the skylight. Around it the model reads 4.5 m.
+4,Al-Waqayan Mosque,Low part,,5.7,collected on site,13,collected on site,3.4,collected on site,3.8,0.2,,,,,10.1,
+4,Al-Waqayan Mosque,Main prayer hall,,19.8,collected on site,23,collected on site,6.9,collected on site,3.3,2,2.75,read from the 3D model,"The main hall is high, and kind of big, but there is no dome in the middle.",66,23,
+4,Al-Waqayan Mosque,Side skylights,main prayer hall,,,,,14,collected on site,,,,,,,,beside the walk
+5,Al-Manaei Mosque,Courtyard,,13,collected on site,16,collected on site,,,,,3.05,read from the 3D model,There is only the sky.,80,6.5,open to the sky
+5,Al-Manaei Mosque,Liwan,,3,collected on site,16,collected on site,5,collected on site,3.2,,,,I am getting ready.,81,14.4,
+5,Al-Manaei Mosque,Prayer hall,,7.7,collected on site,16,collected on site,5,collected on site,3.2,1,2.36,read from the 3D model,It feels like a hug.,83,20.1,
+6,Al-Shaikha Fatima Mosque,Vestibule,,3.8,read from the 3D model,2,collected on site,2.5,collected on site,0.8,,2.5,read from the 3D model,"It compresses me, and it guides me through.",95,2,
+6,Al-Shaikha Fatima Mosque,Blue dome,,9.6,collected on site,9.6,collected on site,9.5,collected on site,1,3.8,2.55,read from the 3D model,"It is roomy, but more compressed than a big dome.",97,8.3,
+6,Al-Shaikha Fatima Mosque,Book corridor,,4,read from the 3D model,2,collected on site,3.2,collected on site,0.6,0.3,2.55,read from the 3D model,"After it comes a beautiful, beautiful corridor.",98,15.4,width opens from 2 to 5.6 m
+6,Al-Shaikha Fatima Mosque,Main prayer hall,,31,collected on site,31,collected on site,17,collected on site,1.8,5.3,2.55,read from the 3D model,"I would not say it is overwhelming, but I am shocked.",101,29.4,"17 m is the highest point of the ceiling, inside. This hall has no flat ceiling."

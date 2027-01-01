@@ -79,7 +79,7 @@ const d2=()=>{let on=1;const dr=fit(w=>{const p=w<600?w/31:w/42,r=w<600?30:44,W=
   for(const q of order)if(q!==k)s.append(line(hx(q),gy+3,hx(q),gy+11,{stroke:G2,'stroke-width':1.5}));
   const x=hx(k);s.append(line(x,gy,x,gy+20,{'stroke-width':3}),T(x+(x<135?8:-8),gy+24,'the main hall starts',{a:x<135?'start':'end'}));
   if(x>215)s.append(T(0,gy+24,'Mihrab',{a:'start',c:G1}));s.append(T(W,gy+24,'Entrance',{a:'end',c:G1}));return s});
- return fig('same','The same length','Each walk is stretched to one length, so you can see where on the way it goes up.','Heights are true. Lengths are not, so a round dome can look wider than it is: the real walks are '+order.map(k=>f(RD.out[k].b-RD.out[k].a,0)).reduce((a,b)=>[Math.min(a[0],b),Math.max(a[1],b)],[99,0]).join(' to ')+' m long. The real lengths are in the drawing above.',el('div',{class:'rs-pick'},choose(order.map(k=>short[k]),i=>{on=i;dr.redraw()},1)),dr)};
+ return fig('same','The same length','Each walk is stretched to one length, so you can see where on the way it goes up.','Heights are true. Lengths are not, so a round dome can look wider than it is: the real walks are '+order.map(k=>f(RD.out[k].b-RD.out[k].a,0)).reduce((a,b)=>[Math.min(a[0],b),Math.max(a[1],b)],[99,0]).join(' to ')+' m long. The real lengths are in the ceiling line.',el('div',{class:'rs-pick'},choose(order.map(k=>short[k]),i=>{on=i;dr.redraw()},1)),dr)};
 
 // a grid with one small drawing for each mosque, all at one scale
 const cell=(d,...t)=>[d,el('div',{class:'rs-txt'},...t)];
@@ -101,10 +101,10 @@ const d3=()=>fig('step','The step at the door of the hall','White is the room be
 
 // ================= 4 every room
 const N4=['Under each room: width × height, then width divided by height. 1 is as wide as it is high. A dashed edge means the width is read from the model. The first room of Al-Waqayan is 13.6 m high only under its skylight, around it the model reads 4.5 m. The front prayer hall of Al-Rashid opens from 11.2 to 25.9 m, and is drawn at its widest. The number of a main hall is its ceiling, without the dome.','Under each room: length × height. A dashed edge means the length is read from the model. The first room of Al-Waqayan is 13.6 m high only under its skylight, around it the model reads 4.5 m. The number of a main hall is its ceiling, without the dome.'];
-const d4=()=>{let along=0;const note=el('p',{class:'rs-note'},N4[0]);const dr=fit(w=>{const gap=22,lab=s=>Math.max(along?96:96,s.name.length*7.4),dim=s=>along?s.length:s.width;
+const d4=(rows=()=>order)=>{let along=0;const note=el('p',{class:'rs-note'},N4[0]);const dr=fit(w=>{const gap=22,lab=s=>Math.max(along?96:96,s.name.length*7.4),dim=s=>along?s.length:s.width;
   let p=14;const tot=(k,p)=>M(k).spaces.reduce((q,s)=>q+Math.max(dim(s)*p,lab(s))+gap,-gap);while(p>3&&order.some(k=>tot(k,p)>w))p-=.05;
-  let y=0;const g=el('g',{});
-  for(const k of order){const sp=M(k).spaces,mh=Math.max(...sp.map((s,i)=>s.sky?9:top(shape(k,i,along))));y+=Math.max(mh*p,40)+30;let x=w;
+  let y=0;const g=el('g',{}),ks=rows();
+  for(const k of ks){const sp=M(k).spaces,mh=Math.max(...sp.map((s,i)=>s.sky?9:top(shape(k,i,along))));y+=Math.max(mh*p,40)+30;let x=w;
    g.append(T(w,y-Math.max(mh*p,40)-10,names[k],{a:'end',s:16,w:700,at:{x:w}}));
    sp.forEach((s,i)=>{const ww=Math.max(dim(s)*p,lab(s)),c=x-ww/2;x-=ww+gap;
     if(s.sky){g.append(skyLines(c-dim(s)*p/2,c+dim(s)*p/2,y,y-9*p,p),line(c-dim(s)*p/2,y,c+dim(s)*p/2,y),man(c,y,p,K))}
@@ -113,13 +113,13 @@ const d4=()=>{let along=0;const note=el('p',{class:'rs-note'},N4[0]);const dr=fi
      g.append(man(c,y,p))}
     g.append(T(c,y+18,s.name),T(c,y+35,s.sky?`${f(dim(s))} m, open`:`${f(dim(s))} × ${f(s.height)} m`,{c:G1}));if(!along&&!s.sky)g.append(T(c,y+53,r1(s.ratio),{s:15,w:700}))});
    y+=along?64:82}
-  return svg(w,y,{width:w,height:y,role:'img','aria-label':'Every room of the six mosques as a black shape with one person'},g)});
- return fig('rooms','Every room, one scale','Each room as a black shape with one person in it. Entrance on the right.',null,
-  el('div',{class:'rs-pick'},choose(['Cut across','Cut along'],i=>{along=i;note.textContent=N4[i];dr.redraw()})),RS.wide(860,true,dr),note)};
+  return svg(w,y,{width:w,height:y,role:'img','aria-label':`Every room of ${ks.length>1?'the six mosques':names[ks[0]]} as a black shape with one person`},g)});
+ const all=fig('rooms','Every room, one scale','Each room as a black shape with one person in it. Entrance on the right.',null,
+  el('div',{class:'rs-pick'},choose(['Cut across','Cut along'],i=>{along=i;note.textContent=N4[i];dr.redraw()})),RS.wide(860,true,dr),note);all.redraw=dr.redraw;return all};
 
 // ================= 5 how much of the hall is high (his idea, Dec 31). Pictures: crew/avg/draw.py
-const HIGH={"hessa": {"w": [994, 404], "p": [316, 303], "r": 10, "t": "under the dome", "a": 6.9}, "rashid": {"w": [994, 377], "p": [316, 402], "r": 21, "t": "under the dome", "a": 9.1}, "saddah": {"w": [994, 322], "p": [316, 458], "r": 5, "t": "under the dome", "a": 7.4}, "waqayan": {"w": [994, 317], "p": [316, 233], "r": 13, "t": "under the skylights", "a": 7.7}, "manaei": {"w": [994, 205], "p": [316, 165], "r": 0, "t": "no dome", "a": 4.9}, "fatima": {"w": [994, 382], "p": [316, 315], "r": 100, "t": "the hall is the dome", "a": 8.9}};
-const d5=()=>fig('high','How much of the hall is high?','A dome can go up to 17 m and still cover a small part of the room. In Fatima the whole hall is the dome.','Left: the walk, from the entrance at the right to the mihrab at the left, heights in metres. The dashed line is the average ceiling of the main hall. Then the hall from above: darker is higher. The averages are read from the 3D models.',
+const HIGH={"hessa": {"w": [994, 404], "p": [316, 303], "r": 10, "t": "under the dome", "a": 6.9}, "rashid": {"w": [994, 377], "p": [316, 402], "r": 21, "t": "under the dome", "a": 9.1}, "saddah": {"w": [994, 322], "p": [316, 458], "r": 5, "t": "under the dome", "a": 7.4}, "waqayan": {"w": [994, 317], "p": [316, 233], "r": 13, "t": "under the two skylights", "a": 7.7}, "manaei": {"w": [994, 205], "p": [316, 165], "r": 0, "t": "no dome", "a": 4.9}, "fatima": {"w": [994, 382], "p": [316, 315], "r": 100, "t": "the hall is the dome", "a": 8.9}};
+const d5=()=>fig('high','How much of the hall is high?','A dome can go up to 17 m and still cover a small part of the room. In Fatima the whole hall is the dome.','The black shape is the walk, from the entrance at the right to the mihrab at the left, heights in metres. The dashed line is the average ceiling of the main hall. Then the hall from above: darker is higher. The averages are read from the 3D models.',
  el('div',{class:'rs-high'},RS.order.map(k=>{const h=HIGH[k],im=(n,z,c,a)=>el('img',{src:RS.here+`img/hall_${k}_${n}.webp`,width:z[0],height:z[1],loading:'lazy',decoding:'async',class:c,alt:a});
   return el('div',{class:'rs-hrow'},el('h4',{},names[k]),im('walk',h.w,'a',`${names[k]}, the walk as one black shape`),im('plan',h.p,'b',`The main hall from above, darker is higher`),el('p',{},el('b',{},h.r+'%'),el('span',{},h.t),el('strong',{},`average ${f(h.a)} m`)))})));
 
@@ -198,6 +198,46 @@ const d12=()=>fig('words','The words that came back','Words that I used in more 
   return el('div',{class:'rs-use'},el('p',{class:'rs-q'},/[.]$/.test(q)?q:q+' ...'),el('p',{},el('b',{},short[k]),', '+(i==='in'?'entrance':i==='sit'?'where I sit':low(s.name))),el('p',{},s?`${i==='sit'?'hall ':''}${f(s.height)} m high${i==='sit'?(s.inner||[]).filter(z=>!z.beside).map(z=>`, ${low(z.name)} ${z.src==='about'?'about ':''}${f(z.height)} m`).join(''):''}, width to height ${r1(s.ratio)}`:'no ceiling number'),el('p',{class:'rs-links'},pl(p)))}))))));
 
 RS.lineSvg=lineSvg;RS.airPath=air;RS.man=man;RS.fmt=f;
-RS.add({id:'diagrams',n:5,title:'The diagrams',intro:'How high, how wide, and in what order. Every drawing uses the same numbers and the same person, 1.7 m tall.',mount(b){b.append(RS.legend());
- const mk=[d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12];b.classList.add('rs-dia');for(const d of mk){try{b.append(d())}catch(e){console.error('drawing',e)}}}});
+
+// ================= 13 height alone was not enough: three walks cut along, one scale. White line = the highest point I walk under
+const H3=[['hessa','High, over a small part of the hall',22.9,17.7,14.6,31.2,'it does not feel like much',20,[[1.5,3.7,'3.7'],[8.8,3.3,'3.3 m']]],
+ ['waqayan','High, at the very start',3.77,13.6,0,7.3,'I was interrupted by what I saw.',69,[]],
+ ['fatima','High everywhere, after a path',29.6,17,16.95,45.1,'I never felt like this in a mosque.',102,[[1.9,2.5,'2.5'],[8.6,9.5,'9.5 m'],[14.7,3.2,'3.2']]]];
+const part=(q,a,b)=>{const o=[];for(let i=0;i<q.length;i++){const[x0,z0]=q[i];if(i){const[x1,z1]=q[i-1];for(const c of[a,b])if(x1<c&&c<x0)o.push([c,z1+(z0-z1)*(c-x1)/(x0-x1)])}if(x0>=a&&x0<=b)o.push([x0,z0])}return o};
+const d13=()=>fig('alone','Height alone was not enough','Three high ceilings, at one scale.','Entrance at the right, mihrab at the left. The white line is the highest point, and the person is 1.7 m tall. The thin line is what comes after. The shapes are from the 3D models.',
+ el('p',{class:'al-key'},el('span',{},el('i',{}),'the room that has the height'),el('span',{},el('i',{class:'al-g'}),'what came before it')),
+ el('div',{class:'al'},...H3.map(([k,say1,dl,h,a,b,q,pg,low_])=>el('div',{class:'al-row'},
+  el('div',{class:'al-t'},el('h4',{},say1),el('p',{},names[k]),el('p',{class:'rs-say'},'“'+q+'”'),el('p',{},pl(pg))),
+  fit(w=>{const p=w/48.5,gy=17.9*p+2,H=gy+3,X=d=>w-(d+2.6)*p,Y=z=>gy-z*p,o=RD.out[k].air[0],end=o[o.length-1][0],s=svg(w,H,{width:w,height:H,role:'img','aria-label':`${names[k]}, cut along the walk. ${say1}: ${f(h)} m.`}),sh=(u,c)=>{if(u.length>1)s.append(el('path',{d:'M'+pp([[u[0][0],0],...u,[u[u.length-1][0],0]],X,Y)+'Z',fill:c}))};
+   sh(part(o,o[0][0],a),'#969696');sh(part(o,a,b),K);if(b<end-.1)s.append(el('path',{d:'M'+pp([...part(o,b+.01,end),[end,0]],X,Y),fill:'none',stroke:K,'stroke-width':1.4}));
+   const n=RD.out[k].niche;s.append(el('path',{d:'M'+pp([...n,[n[n.length-1][0],0]],X,Y),fill:'none',stroke:K,'stroke-width':1.4}),line(0,gy,w,gy,{'stroke-width':2}));
+   const big=w<520?17:24;s.append(line(X(dl),gy,X(dl),Y(h),{stroke:'#fff','stroke-width':w<520?1.6:2.4}),man(X(dl)+1.1*p,gy-1,p),k==='waqayan'?T(X(7.3)-9,Y(10.3),f(h)+' m',{a:'end',s:big,w:700}):T(X(dl)-8,Y(3),f(h)+' m',{a:'end',s:big,w:700,c:'#fff'}));
+   for(const[m,z,t]of low_)s.append(T(X(m),Y(z)-6,t,{s:w<520?13:15,w:500,c:G1}));return s})))));
+
+// ================= the short form, when this part is open alone: one drawing at a time.
+// [drawing, its name in the row of choices, the box with one child for each mosque, 'own' = it has its own mosque buttons, marks = the three marks need their key]
+const LIST=[[d1,'Ceiling line','.rs-two',1],[d3,'Hall door','.rs-six',1],[d5,'High part','.rs-high'],[d11s,'What I felt','own',1],[d13,'Height alone']];
+const named=(row,t)=>{row.setAttribute('aria-label',t);return row};
+// on a phone one child of the box shows, on a wide screen all of them do (style.css, .rs-off)
+const SMALL=matchMedia('(max-width:820px)');
+const only=(box,i)=>[...box.children].forEach((c,j)=>c.classList.toggle('rs-off',i!==j));
+const picker=(label,names,box,wide)=>{const row=named(choose(names,i=>only(box,i)),label);only(box,0);return el('div',{class:'rs-pick'+(wide?'':' rs-small')},row)};
+function d4s(){let i=0;const g=d4(()=>SMALL.matches?[order[i]]:order),row=choose(order.map(k=>short[k]),q=>{i=q;g.redraw()});SMALL.addEventListener('change',()=>g.redraw());g.querySelector('.rs-head').after(el('div',{class:'rs-pick rs-small'},row));return g}
+function d11s(){const hold=el('div'),set=i=>{const k=order[i],box=el('div',{class:'rs-felts'},...M(k).spaces.map((_,j)=>felt(k,j)),sat(k));hold.replaceChildren(picker('Room',[...M(k).spaces.map(s=>s.name),'Where I sit'],box),box)};set(0);
+ return fig('felt','What I felt, beside what I measured','My words for each room, with the room and its numbers.','All rooms are at one scale. A dashed edge means the width is read from the model.',el('div',{class:'rs-pick'},choose(order.map(k=>short[k]),set)),hold)}
+function d12s(){const g=d12(),box=g.querySelector('.rs-words');box.before(picker('Word',RD.words.map(w=>w[0]),box));return g}
+function brief(b){let k=0;const made=[],stage=el('div',{class:'rs-stage'});
+ const sync=i=>{const g=made[i],m=LIST[i][2];if(!m)return;const row=g.querySelector('.rs-pick .rs-choose');if(row.children[k].getAttribute('aria-pressed')!=='true')row.pick(k)};
+ const make=i=>{const[d,,m,marks]=LIST[i],g=d();
+  if(m&&m!=='own')g.querySelector('.rs-head').after(picker('Mosque',order.map(q=>short[q]),g.querySelector(m)));
+  if(m){const row=named(g.querySelector('.rs-pick .rs-choose'),'Mosque');row.classList.add('rs-mq');row.addEventListener('click',e=>{const q=[...row.children].indexOf(e.target.closest('button'));if(q>=0)k=q})}      // the mosque stays chosen from one drawing to the next
+  const wd=g.querySelector('.rs-wide');if(wd)wd.before(el('p',{class:'rs-note rs-small rs-hint'},'Swipe the drawing sideways to see all of it.'));
+  if(marks)g.append(RS.legend());stage.append(g);return g};
+ const show=i=>{stage.style.minHeight=stage.offsetHeight+'px';                                          // the page holds its height while the next drawing is made, so it does not jump
+  if(!made[i])try{made[i]=make(i)}catch(e){console.error('drawing',e);made[i]=el('p',{},'This drawing did not open.');stage.append(made[i])}
+  made.forEach((g,j)=>{g.hidden=i!==j});if(made[i].matches('.rs-fig'))sync(i);requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.minHeight=''}))};
+ const menu=named(choose(LIST.map(q=>q[1]),show),'Drawing');menu.classList.add('rs-menu');b.append(menu,stage);show(0)}
+
+RS.add({id:'diagrams',n:2,title:'Height along the walk',intro:'How high, how wide, and in what order. Every drawing uses the same numbers and the same person, 1.7 m tall.',one:'These drawings show how high and how wide each space is on the walk.',mount(b,one){b.classList.add('rs-dia');if(one){b.classList.add('rs-one');return brief(b)}b.append(RS.legend());
+ const mk=[d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12];for(const d of mk){try{b.append(d())}catch(e){console.error('drawing',e)}}}});
 })();

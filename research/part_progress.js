@@ -1,5 +1,5 @@
 // Part 1, Progress: earlier models beside the models now. Pictures only of the models, the sections and the films.
-RS.add({id:'progress',tab:'process',n:1,title:'Progress',intro:'The models did not start the way they look now. These are earlier models beside the final ones.',mount(el){
+RS.add({id:'progress',tab:'process',n:3,title:'Before and after',intro:'The models did not start the way they look now. These are earlier models beside the final ones.',mount(el){
 const h=RS.el,fig=(t,p,...k)=>h('article',{class:'rs-fig'},h('div',{class:'rs-head'},h('h3',{},t),p?h('p',{},p):null),...k);
 const row=(n,L)=>h('div',{class:'pg-row pg-'+n},L.map(([i,c])=>RS.pic(i+'.webp',c,c)));
 const X=[

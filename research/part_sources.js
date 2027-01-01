@@ -2,7 +2,7 @@
 (()=>{
 const {el}=RS,I=t=>el('i',{},t);
 const URL_='https://a1lhassan.github.io/fromentrancetomihrab/';
-RS.add({id:'sources',n:8,title:'Sources',intro:'What I read, how to cite this website, and the files you can take with you.',mount(b){
+RS.add({id:'sources',quiet:true,n:8,title:'Sources',intro:'What I read, how to cite this website, and the files you can take with you.',mount(b){
  const cite=`Alhassan, Abdulmuhsin. “From Entrance to Mihrab: Drawing the Journey Through Mosques in Kuwait.” ARCH 485 Architectural Research, College of Architecture, Kuwait University, Fall 2026/2027. ${URL_}`;
  const done=el('span',{'aria-live':'polite',class:'rs-ok'});
  const copy=el('button',{type:'button',class:'rs-btn',onclick:async()=>{try{await navigator.clipboard.writeText(cite);done.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);done.textContent='Selected. Now copy it.'}}},'Copy');
