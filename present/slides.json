@@ -145,7 +145,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#hessa"
+"#hessa@walk"
 ]
 ]
 },
@@ -201,7 +201,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#rashid"
+"#rashid@walk"
 ]
 ]
 },
@@ -277,7 +277,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#saddah"
+"#saddah@walk"
 ]
 ]
 },
@@ -333,7 +333,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#waqayan"
+"#waqayan@walk"
 ]
 ]
 },
@@ -389,7 +389,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#manaei"
+"#manaei@walk"
 ]
 ]
 },
@@ -445,7 +445,7 @@
 "stops": [
 [
 "Walk in the 3D model",
-"#fatima"
+"#fatima@walk"
 ]
 ]
 },

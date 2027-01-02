@@ -32,12 +32,31 @@ function make(s,mode){const e=el('div',`pt-s pt-${s.type} ${s.type==='black'||s.
    // a guest on a phone: the model would catch every swipe, so it is a link
    e.link=q=>{if(k.firstChild)return;const a=el('a','','Open the 3D model');a.href='#'+q.model+(q.at?'@'+q.at:'');k.append(a)}}}
  // stops: leave the slide for a place on the website (a model, a page) and come back with one button. [words, address]
- if(s.stops&&(mode==='view'||mode==='now')){const b=el('div','pt-stops');for(const[t,h]of s.stops){const a=el('a','',t);a.href=h;a.onclick=ev=>{ev.preventDefault();ev.stopPropagation();mode==='view'?stop(t,h):line.say({k:'stop',t,h})};b.append(a)}e.append(b)}
+ if(s.stops&&(mode==='view'||mode==='now')){const b=el('div','pt-stops');for(const[t,h]of s.stops){const a=el('a','',t);a.href=h;if(mode==='view')warm(h);a.onclick=ev=>{ev.preventDefault();ev.stopPropagation();mode==='view'?stop(t,h):line.say({k:'stop',t,h})};b.append(a)}e.append(b)}
  return e}
-let SO=null;
-function unstop(){if(!SO)return;SO.remove();SO=null;W.focus()}
-function stop(t,h){unstop();if(!/^#[a-z0-9@=.,&-]+$/.test(h))return;if(matchMedia('(pointer:coarse)').matches||innerWidth<820){safe(()=>sessionStorage.setItem('pt-back',location.hash));location.hash=h;return}const o=SO=el('div','pt-stop'),bar=el('div','pt-stopbar'),b=el('button','','\u2039 Back to the slide'),f=el('iframe');b.type='button';b.onclick=unstop;bar.append(b,el('span','',t));
- f.title=t;f.allow='fullscreen';f.src=location.pathname+location.search+h;o.append(bar,f);D.body.append(o)}
+let SO=null,SOX=null,far='';
+// a stop on a laptop: a black sheet over the slide. A model opens alone, without the website's menu; "@walk" starts the walk. A film plays at once and goes back by itself.
+const MK=/^#(hessa|rashid|saddah|waqayan|manaei|fatima)(-video)?(?:@([a-z0-9=.,&-]*))?$/;
+// the model of a slide that is near is fetched before he asks for it, so the stop opens without a wait (not on a phone)
+const warmed=new Set;function warm(h){const m=MK.exec(h);if(!m||m[2]||warmed.has(m[1])||file||matchMedia('(pointer:coarse)').matches||innerWidth<600)return;warmed.add(m[1]);const u=`models/${m[1]}/`,get=x=>fetch(x).then(r=>r.blob());fetch(u+'index.html').then(r=>r.text()).then(t=>{const q=/model\.js\?v=\w+/.exec(t);return Promise.all([get(u+(q?q[0]:'model.js')),get('models/three.min.js')])}).catch(()=>{})}
+function unstop(){if(!SO)return;const o=SO;SO=null;clearInterval(o.iv);clearTimeout(o.to);clearTimeout(o.mt);if(o.off)o.off();if(o.v){o.v.pause();o.v.removeAttribute('src');o.v.load()}o.remove();W.focus();if(SOX)SOX()}
+function stop(t,h){unstop();if(!/^#[a-z0-9@=.,&-]+$/.test(h))return;if(matchMedia('(pointer:coarse)').matches||innerWidth<600){safe(()=>sessionStorage.setItem('pt-back',location.hash));location.hash=h;return}
+ const m=MK.exec(h),o=SO=el('div','pt-stop'),bar=el('div','pt-stopbar'),b=el('button','','\u2039 Back to the slide'),note=el('p','pt-stopnote'),show=()=>o.classList.add('pt-in');o.t=t;b.type='button';b.onclick=unstop;bar.append(b,el('span','',t),el('small','','Key O'));
+ o.addEventListener('mousemove',()=>{o.classList.add('pt-mv');clearTimeout(o.mt);o.mt=setTimeout(()=>o.classList.remove('pt-mv'),1800)});
+ // the keys inside the frame belong to the model or the page, but Esc and O still come back
+ const keys=w=>safe(()=>w.addEventListener('keydown',e=>{if(o!==SO||e.metaKey||e.ctrlKey||e.altKey||e.target.matches&&e.target.matches('input:not([type=range]),textarea'))return;if(e.key==='Escape'||e.key==='o'||e.key==='O'){e.preventDefault();if(!e.repeat)unstop()}}));
+ if(m&&m[2]){const v=o.v=el('video');Object.assign(v,{muted:true,defaultMuted:true,playsInline:true,autoplay:true,preload:'auto',src:`video/${m[1]}.mp4`});v.disablePictureInPicture=true;v.setAttribute('aria-label',t+', no sound');o.classList.add('pt-film');
+  v.onplaying=show;v.onended=()=>{o.to=setTimeout(()=>{if(o===SO)unstop()},1500)};v.onerror=()=>{note.textContent='The film could not load.'};v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
+  o.append(bar,v,note);D.body.append(o);if(SOX)SOX();v.play().catch(()=>{});return}
+ const f=el('iframe');f.title=t;f.allow='fullscreen';
+ if(m){const q=(m[3]||'').split('&').filter(Boolean),walk=q.includes('walk')||q.includes('walk=1'),at=q.filter(x=>!/^walk\b/.test(x)).concat(walk?['walk=1']:[]).join('&');f.src=`models/${m[1]}/index.html`+(at?'#'+at:'');note.textContent='Loading the 3D model';
+  o.iv=setInterval(()=>safe(()=>{const p=f.contentDocument.getElementById('pc');if(p)note.textContent='Loading the 3D model'+p.textContent}),150);
+  const msg=e=>{if(o!==SO||e.source!==f.contentWindow||!e.data||typeof e.data!=='object')return;
+   if(e.data.ready){clearInterval(o.iv);safe(()=>{const w=f.contentWindow,d=w.document;if(walk){w.MODEL.play();for(const i of['shut','ht']){const k=d.getElementById(i);if(k&&k.getAttribute('aria-expanded')==='true')k.click()}}f.focus();d.getElementById('view3').focus({preventScroll:true})});show()}
+   if(e.data.error){clearInterval(o.iv);safe(()=>{const a=f.contentDocument.getElementById('film');if(a)a.onclick=ev=>{ev.preventDefault();stop('Its film','#'+m[1]+'-video')}});show()}};
+  addEventListener('message',msg);o.off=()=>removeEventListener('message',msg);o.to=setTimeout(show,20000);f.onload=()=>keys(f.contentWindow)}
+ else{f.src=location.pathname+location.search+h;f.onload=()=>{keys(f.contentWindow);f.focus();show()};o.to=setTimeout(show,6000)}
+ o.append(bar,f,note);D.body.append(o);if(SOX)SOX()}
 
 // ---------- the line between the two windows: opener, BroadcastChannel and localStorage, all at once. Every message may come three times, that is harmless
 const line={kids:new Set,bc:null,on:null,
@@ -50,7 +69,8 @@ const line={kids:new Set,bc:null,on:null,
  close(){removeEventListener('message',this.m);removeEventListener('storage',this.s);safe(()=>this.bc&&this.bc.close());this.bc=this.on=null;this.kids.clear()}};
 
 // ---------- keys, a clicker and touch. f(c,i): n next, p back, b blank, g go to slide i, f full screen, l list
-function hands(f,box,tap){let num='',nt=0;const key=e=>{if(SO){if(e.key==='Escape'){e.preventDefault();unstop()}return}if((e.key==='o'||e.key==='O')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const a=D.querySelector('.pt-v .pt-on .pt-stops a,#pt-now .pt-stops a');if(a){e.preventDefault();if(!e.repeat)a.click()}return}if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches&&e.target.matches('input,textarea'))return;const k=e.key,c={ArrowRight:'n',ArrowDown:'n',PageDown:'n',' ':'n',ArrowLeft:'p',ArrowUp:'p',PageUp:'p',Backspace:'p',b:'b',B:'b','.':'b',f:'f',F:'f',l:'l',L:'l',Escape:'x',Home:'g',End:'g'}[k];
+function hands(f,box,tap){let num='',nt=0;const key=e=>{if(SO){const k=e.key,v=SO.v;if(e.metaKey||e.ctrlKey||e.altKey)return;if(k==='Escape'||k==='o'||k==='O'){e.preventDefault();if(!e.repeat)unstop()}else if(v&&k===' '){e.preventDefault();if(!e.repeat)v.paused?v.play().catch(()=>{}):v.pause()}else if(v&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();v.currentTime=Math.max(0,Math.min((v.duration||1)-.1,v.currentTime+(k==='ArrowRight'?5:-5)))}return}
+  if(/^[oOvV]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(far){e.preventDefault();if(!e.repeat)f('x');return}const l=[...D.querySelectorAll('.pt-v .pt-on .pt-stops a,#pt-now .pt-stops a')],a=/v/i.test(e.key)?l.find(q=>/-video$/.test(q.getAttribute('href'))):l[0];if(a){e.preventDefault();if(!e.repeat)a.click()}return}if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches&&e.target.matches('input,textarea'))return;const k=e.key,c={ArrowRight:'n',ArrowDown:'n',PageDown:'n',' ':'n',ArrowLeft:'p',ArrowUp:'p',PageUp:'p',Backspace:'p',b:'b',B:'b','.':'b',f:'f',F:'f',l:'l',L:'l',Escape:'x',Home:'g',End:'g'}[k];
   if(/^\d$/.test(k)){num+=k;clearTimeout(nt);nt=setTimeout(()=>num='',2500);return}
   if(k==='Enter'){if(num){e.preventDefault();f('g',+num-1);num='';return}if(D.activeElement&&D.activeElement.matches('button,a,label'))return;e.preventDefault();if(!e.repeat)f('n');return}
   if(!c)return;if(c!=='x')e.preventDefault();if(e.repeat)return;k==='Home'?f('g',0):k==='End'?f('g',S.length-1):f(c)};
@@ -70,7 +90,7 @@ const keep=(r,o)=>safe(()=>history.replaceState({...history.state,pt:o},'',`#${r
 const kept=()=>history.state&&history.state.pt;
 
 // ---------- VIEWER
-function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box);if(matchMedia('(pointer:coarse)').matches||innerWidth<820){const x=el('a','pt-x','\u00d7');x.href='#abstract';x.setAttribute('aria-label','Leave the slides');box.append(x)}const k=kept();let q={i:lim(k&&n==null?k.i:(n||1)-1),s:0,b:false,t:0},v=0,pid=null,heard=0;const got=new Set;let cur=null,ft=0;if(k&&k.i===q.i){q.s=Math.min(k.s||0,steps(S[q.i]));q.b=!!k.b;q.t=k.t||0}
+function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box);if(matchMedia('(pointer:coarse)').matches||innerWidth<600){const x=el('a','pt-x','\u00d7');x.href='#abstract';x.setAttribute('aria-label','Leave the slides');box.append(x)}const k=kept();let q={i:lim(k&&n==null?k.i:(n||1)-1),s:0,b:false,t:0},v=0,pid=null,heard=0;const got=new Set;let cur=null,ft=0;if(k&&k.i===q.i){q.s=Math.min(k.s||0,steps(S[q.i]));q.b=!!k.b;q.t=k.t||0}
  const L=new Map,key=i=>{const s=S[i];if(s.type!=='model')return'i'+i;while(i&&S[i-1].type==='model'&&S[i-1].model===s.model)i--;return'm'+i};
  const put=i=>{const g=key(i);let e=L.get(g);if(!e){e=make(S[i],'view');L.set(g,e);box.append(e)}return e};
  function draw(){const s=S[q.i],on=put(q.i),want=new Set([key(q.i)]);if(on!==cur){clearTimeout(ft);for(const e of L.values())e.classList.remove('pt-was');if(cur){const o=cur;o.classList.add('pt-was');for(const[g,e]of L)if(e===o)want.add(g);ft=setTimeout(()=>o.classList.remove('pt-was'),400)}cur=on}
@@ -82,8 +102,9 @@ function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box)
  line.open((d,src)=>{if(src&&box.contains(D.activeElement)&&L.size&&[...L.values()].some(e=>e.frame&&e.frame.contentWindow===src))return;
   if(d.k==='stop'){stop(String(d.t||''),String(d.h||''));return}if(d.k==='unstop'){unstop();return}
   if(d.k!=='st')return;heard=Date.now();if(d.re)got.delete(d.re);const first=!pid;
-  if(d.v>v){v=d.v;pid=d.p;q={i:lim(d.i),s:d.s|0,b:!!d.b,t:+d.t||0};draw()}else if(first){pid=d.p;draw()}
-  line.say({k:'here',i:q.i,s:q.s,b:q.b,v,w:innerWidth,h:innerHeight,f:!!D.fullscreenElement||innerHeight>=screen.height-2})});
+  if(d.v>v){v=d.v;pid=d.p;if(lim(d.i)!==q.i)unstop();q={i:lim(d.i),s:d.s|0,b:!!d.b,t:+d.t||0};draw()}else if(first){pid=d.p;draw()}
+  here()});
+ const here=()=>line.say({k:'here',i:q.i,s:q.s,b:q.b,v,w:innerWidth,h:innerHeight,f:!!D.fullscreenElement||innerHeight>=screen.height-2,so:SO?SO.t||'1':''});SOX=here;
  const ready3d=e=>{for(const l of L.values())if(l.frame&&e.source===l.frame.contentWindow&&e.data&&e.data.ready)l.classList.add('pt-live')};addEventListener('message',ready3d);
  const hello=()=>{if(Date.now()-heard>4500)line.say({k:'hello',w:innerWidth,h:innerHeight})};hello();const t=setInterval(hello,1200);
  // the presenter decides. If the clicker's press lands in this window it is passed on; if nobody answers, the viewer turns the slide itself
@@ -93,7 +114,7 @@ function viewer(n){D.title=TT;const box=root=el('div','pt-v');D.body.append(box)
  const blur=()=>setTimeout(()=>{const a=D.activeElement;if(a&&a.tagName==='IFRAME'&&box.contains(a)){a.blur();W.focus()}});addEventListener('blur',blur);
  let mt=0;const mouse=()=>{box.classList.remove('pt-still');clearTimeout(mt);mt=setTimeout(()=>box.classList.add('pt-still'),1800)};box.addEventListener('mousemove',mouse);mouse();
  const sleep=awake();draw();
- return()=>{off();sleep();clearInterval(t);clearTimeout(mt);clearTimeout(ft);removeEventListener('message',ready3d);removeEventListener('blur',blur);for(const e of L.values())if(e.end)e.end();line.close()}}
+ return()=>{SOX=null;unstop();off();sleep();clearInterval(t);clearTimeout(mt);clearTimeout(ft);removeEventListener('message',ready3d);removeEventListener('blur',blur);for(const e of L.values())if(e.end)e.end();line.close()}}
 
 // ---------- PRESENTER
 const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -105,15 +126,15 @@ async function presenter(n){D.title='Presenter | '+TT;
 <footer><button id="pt-back">Back</button><button id="pt-blank" aria-pressed="false">Blank screen</button><button id="pt-list">All slides</button><button id="pt-go">Next</button></footer><div id="pt-all" hidden></div><input type="file" id="pt-file" accept=".js,.txt,text/plain,text/javascript" hidden>`;
  const $=i=>D.getElementById('pt-'+i),pid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=()=>Date.now(),total=S.reduce((a,s)=>a+(s.time||0),0),till=i=>S.slice(0,i+1).reduce((a,s)=>a+(s.time||0),0);
  const k=kept();let q=k&&k.pr?{...k}:{pr:1,i:0,s:0,b:false,t:0,acc:0,t0:0,se:0};if(n!=null)if(q.i!==lim(n-1)){q.i=lim(n-1);q.s=0;q.t=0}q.i=lim(q.i);q.s=Math.min(q.s,steps(S[q.i]));
- let v=0,here=0,big=false,cue={},nowE=null,done=[],wasLate=null;
+ let hold=0,v=0,here=0,big=false,cue={},nowE=null,done=[],wasLate=null;
  const el_=()=>q.acc+(q.t0?(now()-q.t0)/1e3:0);
  const bump=()=>{v=Math.max(now(),v+1)},state=()=>({k:'st',p:pid,v,i:q.i,s:q.s,b:q.b,t:q.t}),save=()=>{keep('presenter',q);safe(()=>localStorage.setItem('pt-last',JSON.stringify({...q,at:now()})))};
  const stage=(b,s,mode)=>{const e=make(s,mode);e.classList.add('pt-on');const o=b.firstChild;if(o&&o.end)o.end();b.replaceChildren(e);return e};
  const name=i=>S[i].name||S[i].id;let shown=-1;
  function draw(){const s=S[q.i],last=q.i===S.length-1;if(shown!==q.i){nowE=stage($('now'),s,'now');last?$('next').replaceChildren():stage($('next'),S[q.i+1],'next');cues();shown=q.i}nowE.go(q.s,q.t);
-  $('nl').textContent=`${q.i+1} of ${S.length}  ${name(q.i)}`;const more=q.s<steps(s);$('xl').textContent=more?s.type==='video'?'Next press: the film plays':'Next press: one part more':last?'This is the last slide':'Next: '+name(q.i+1);
+  $('nl').textContent=`${q.i+1} of ${S.length}  ${name(q.i)}`;const more=q.s<steps(s);$('go').textContent=far?'Back to the slide':'Next';$('xl').textContent=far?`The viewer screen is inside: ${far}. Next press, O or Esc: back to the slide`:more?s.type==='video'?'Next press: the film plays':'Next press: one part more':last?'This is the last slide':'Next: '+name(q.i+1);
   $('now').classList.toggle('pt-dim',q.b);$('blank').setAttribute('aria-pressed',q.b);$('blank').textContent=q.b?'Screen is blank. Show it':'Blank screen';$('back').disabled=!q.i&&!q.s;$('go').disabled=last&&!more;tick()}
- function act(c,i){if(c==='f')return fullscreen();if(c==='l')return list($('all').hidden);if(c==='x')return list(false);list(false);
+ function act(c,i){if(far&&'xnp'.includes(c)){far='';line.say({k:'unstop'});draw();return}if(c==='f')return fullscreen();if(c==='l')return list($('all').hidden);if(c==='x')return list(false);list(false);
   if(c==='b')q.b=!q.b;else{const m=move(q,c,i);if(!m){if(q.b&&c==='n'){q.b=false}else return}else{if(c==='n'&&!q.t0&&!q.acc)q.t0=now();if(m.i!==q.i)q.se=el_();Object.assign(q,m,{b:false});q.t=S[q.i].type==='video'&&(q.s||S[q.i].start==='now')?now():0}}
   bump();draw();save();line.say(state())}
  // the cue words fill their place: as large as they fit
@@ -122,24 +143,24 @@ async function presenter(n){D.title='Presenter | '+TT;
  function fitCue(){const c=$('cue'),d=c.firstChild;if(!d||!d.matches('.pt-words'))return;const top=innerWidth<800?34:64;let f=top;c.style.fontSize=f+'px';while(f>20&&d.scrollHeight>c.clientHeight-8){f-=2;c.style.fontSize=f+'px'}}
  function tick(){const e=el_(),s=S[q.i],lt=e>till(q.i)+2,ls=s.time&&e-q.se>s.time;$('t').textContent=mmss(e);$('plan').textContent='of '+mmss(total);$('st').textContent=mmss(e-q.se)+' of '+mmss(s.time||0);$('st').classList.toggle('pt-grey',!!ls);$('t').classList.toggle('pt-grey',lt);
   const d=Math.round((e-till(q.i))/60);let m=lt?d<1?'A little after the plan':d+' min after the plan':'';const f=nowE&&nowE.video;if(f&&(q.s||s.start==='now')&&f.duration)m='Film '+mmss(f.currentTime)+' of '+mmss(f.duration);if(m!==wasLate)$('late').textContent=wasLate=m;
-  $('run').textContent=q.t0?'Stop clock':'Start clock';const ok=now()-here<5000;$('seen').textContent=ok?big?'The viewer screen is following, full screen.':'The viewer screen is following. Move it to the projector, click on it and press F.':'No viewer screen is open. Open it, move it to the projector, click on it and press F.'}
+  $('run').textContent=q.t0?'Stop clock':'Start clock';const ok=now()-here<5000;if(now()>=hold)$('seen').textContent=ok?big?'The viewer screen is following, full screen.':'The viewer screen is following. Move it to the projector, click on it and press F.':'No viewer screen is open. Open it, move it to the projector, click on it and press F.'}
  function list(on){const a=$('all');if(!on){a.hidden=true;return}if(!a.firstChild)S.forEach((s,i)=>{const b=el('button');const g=el('span','pt-stage');const m=make(s,'list');m.classList.add('pt-on');m.go(9);g.append(m);b.append(g,el('span','',`${i+1}  ${name(i)}`));b.onclick=()=>act('g',i);a.append(b)});a.hidden=false;[...a.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===q.i));a.children[q.i].scrollIntoView({block:'center'})}
  const ids=new Set;
  line.open((d,src)=>{if(d.k==='hello'){if(src)line.kids.add(src);line.say(state(),src)}
-  if(d.k==='here'){if(src)line.kids.add(src);here=now();big=!!d.f;if(d.w>0&&d.h>0)box.style.setProperty('--ar',Math.max(.4,Math.min(3,d.w/d.h)).toFixed(4));if(d.v===v&&(d.i!==q.i||d.s!==q.s||d.b!==q.b)){bump();line.say(state())}}
+  if(d.k==='here'){if(src)line.kids.add(src);here=now();big=!!d.f;{const z=String(d.so||'');if(z!==far){far=z;draw()}}if(d.w>0&&d.h>0)box.style.setProperty('--ar',Math.max(.4,Math.min(3,d.w/d.h)).toFixed(4));if(d.v===v&&(d.i!==q.i||d.s!==q.s||d.b!==q.b)){bump();line.say(state())}}
   if(d.k==='do'&&d.p===pid&&!ids.has(d.id)){ids.add(d.id);if('npbg'.includes(d.c))act(d.c,d.i);line.say({...state(),re:d.id})}});
  const beat=setInterval(()=>line.say(state()),2000),clock=setInterval(tick,250),off=hands(act,box,false),sleep=awake(),rs=()=>fitCue();addEventListener('resize',rs);
  $('go').onclick=()=>act('n');$('back').onclick=()=>act('p');$('blank').onclick=()=>act('b');$('list').onclick=()=>list($('all').hidden);$('full').onclick=fullscreen;
  $('run').onclick=()=>{if(q.t0){q.acc=el_();q.t0=0}else q.t0=now();save();tick()};
  let z=0;$('zero').onclick=()=>{if(now()-z>3000){z=now();$('zero').textContent='Press again';setTimeout(()=>{if(box.isConnected)$('zero').textContent='Clock to zero'},3000);return}z=0;q.acc=0;q.t0=0;q.se=0;$('zero').textContent='Clock to zero';save();tick()};
- $('open').onclick=()=>{const w=W.open(location.href.split('#')[0]+'#viewer-'+(q.i+1),'pt-viewer','popup,width=1280,height=720');if(w){line.kids.add(w);w.focus()}else $('seen').textContent='The browser stopped the window. Allow pop-ups for this page and press again.'};
+ $('open').onclick=()=>{const w=W.open(location.href.split('#')[0]+'#viewer-'+(q.i+1),'pt-viewer','popup,width=1280,height=720');if(w){line.kids.add(w);w.focus()}else{hold=now()+6000;$('seen').textContent='The browser stopped the window. Allow pop-ups for this page and press again.'}};
  $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text(),o=cueText(t);if(!S.some(s=>o[s.id])){const c=$('cue');c.querySelector('.pt-none').textContent='This file has no cue words for these slides.';return}cue=o;safe(()=>localStorage.setItem('pt-cues',t));cues()};
  // a closed window: offer the place and the clock again
  const l=safe(()=>JSON.parse(localStorage.getItem('pt-last')));if(!(k&&k.pr)&&n==null&&l&&l.i>0&&l.i<S.length&&now()-l.at<36e5){const b=el('button','pt-cont',`Go on at slide ${l.i+1}`);b.onclick=()=>{q={...l};q.s=Math.min(q.s,steps(S[q.i]));bump();shown=-1;draw();save();line.say(state());b.remove()};$('run').before(b);done.push(()=>b.remove())}
  // the words: a file next to this one in the offline copy, or the file he opened in this browser. Never asked for on the public site
  const old=safe(()=>localStorage.getItem('pt-cues'));if(old)cue=cueText(old);bump();draw();keep('presenter',q);line.say(state());
  if(local)add('script',{src:'present/cues.js'}).then(()=>{if(box.isConnected&&typeof W.CUES==='string'){cue=cueText('`'+W.CUES+'`');cues()}}).catch(()=>{});
- return()=>{off();sleep();clearInterval(beat);clearInterval(clock);removeEventListener('resize',rs);if(nowE&&nowE.end)nowE.end();line.close()}}
+ return()=>{far='';off();sleep();clearInterval(beat);clearInterval(clock);removeEventListener('resize',rs);if(nowE&&nowE.end)nowE.end();line.close()}}
 
 // ---------- the tab itself
 function home(){let m=D.getElementById('pt-home');if(!m){m=el('main');m.id='pt-home';m.tabIndex=-1;m.className='w';m.innerHTML=`<h1>Present</h1><div class="pt-two-doors"><a href="#viewer"><h2>Viewer</h2><p>Only the slides, on the whole screen. On your own phone you swipe by yourself.</p></a><a href="#presenter"><h2>Presenter</h2><p>My screen during the talk: this slide, the next slide, my cue words and a clock.</p></a></div><p class="pt-note">The viewer follows the presenter only when both are open on the same computer. On any other phone or computer nothing is connected, and you turn the slides yourself.</p>`;const ft=D.querySelector('#site>footer');ft?ft.before(m):D.getElementById('site').append(m)}

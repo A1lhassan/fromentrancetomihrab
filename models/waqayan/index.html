@@ -225,7 +225,7 @@ const VN={iso:'Isometric',perspective:'Perspective',front:'Front',side:'Side',to
 const mark=n=>{vnow=n;for(const b of $('vs').children)on(b,VN[n]===b.textContent)};
 function goView(n,now){const f=VS.find(q=>q[0]===VN[n]);if(!f)return false;if(mode!=='model')setMode('model');jump=!!now||calm;f[1]();mark(n);if(jump){o.az=g.az;o.el=g.el;o.r=g.r;o.c.copy(g.c);fov=ft}jump=false;kick();return true}
 function goAt(d){d=+d;if(!isFinite(d))return false;setMode('walk');T=tAt(d);ly=lp=0;play=false;$('pl').textContent='Play';fov=ft;kick();return true}
-function fromLink(first){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}const cl_=/(?:^|[@&])clean=([01])/.exec(h);if(cl_)setClean(cl_[1]==='1',true);const a=/(?:^|[@&])at=(-?\d+(?:\.\d+)?)/.exec(h),w=/(?:^|[@&])view=([a-z]+)/.exec(h);if(a)goAt(a[1]);else if(w)goView(w[1],first)}
+function fromLink(first){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}const cl_=/(?:^|[@&])clean=([01])/.exec(h);if(cl_)setClean(cl_[1]==='1',true);const a=/(?:^|[@&])at=(-?\d+(?:\.\d+)?)/.exec(h),w=/(?:^|[@&])view=([a-z]+)/.exec(h);if(a)goAt(a[1]);else if(w)goView(w[1],first);else if(/(?:^|[@&])walk(?:=1)?(?:&|$)/.test(h))setMode('walk')}
 addEventListener('hashchange',()=>fromLink(false));
 const link=()=>'https://a1lhassan.github.io/fromentrancetomihrab/#'+KEY+'@'+(mode==='model'?'view='+(vnow||'iso'):'at='+ +cl(yd(),-30,Q.end).toFixed(1));
 $('cl').onclick=async()=>{const u=link();let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){const i=document.createElement('textarea');i.value=u;i.style.cssText='position:fixed;opacity:0';document.body.append(i);i.select();try{ok=document.execCommand('copy')}catch(q){}i.remove()}
